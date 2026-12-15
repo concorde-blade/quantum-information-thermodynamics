@@ -1,0 +1,229 @@
+\documentclass[UTF8,fontset=fandol,zihao=-4,a4paper]{ctexart}
+\usepackage[left=25mm,right=25mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={从量子链到任意守能演化：环境关联何时必然限制区域取功？},pdfauthor={开放量子系统研究项目}}
+\raggedbottom\linespread{1.04}\setlength{\emergencystretch}{2em}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\W}{\mathcal W}\newcommand{\loss}{\Delta W_R}\newcommand{\id}{\mathbb I}
+\newcommand{\D}[2]{D\!\left(#1\middle\Vert #2\right)}\newcommand{\HH}{\mathcal D}
+\newcommand{\ket}[1]{\lvert #1\rangle}\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\f}[1]{\texttt{\detokenize{#1}}}\newcommand{\pg}[1]{\clearpage\linespread{#1}\selectfont}
+\newcommand{\diff}{\delta_E}\newcommand{\bs}{\boldsymbol}
+\title{从量子链到任意守能演化：\\环境关联何时必然限制区域取功？}
+\author{开放量子系统研究项目\quad 第九轮补论与理论最小量讲义}
+\date{2026年12月16日}
+\begin{document}\pagestyle{plain}\maketitle
+\begin{abstract}
+一个激发概率为 $0.9$ 的比特置于激发概率为 $0.25$ 的热比特中。任取含源比特的固定控制区，经历任意守能幺正后，只要控制区与外界有关联，就不可能在区内取回初始的全部平均功。我们给出与时间、几何及站数无关的最优统一下界。反过来，即使区外始终保持同一热态，互信息趋零也不能对所有大小的环境统一保证单副本功损趋零。若再限制区域总能量的概率分布，双侧控制便可恢复。
+\end{abstract}
+\section{先看结论：可以推广什么？}
+固定 $R$，外界记为 $B$。每个比特的能隙均为1，对数取自然底。初始态为一个非热源和无关联热环境。记 $X_R$ 为区内损失的无量纲自由能，$\diff$ 为区内\emph{总能量分布}相对初态的总变差距离。对上述参数，本文证明
+\begin{equation}
+ \boxed{\quad \frac{10}{26-\ln27}X_R\ \le\ \underbrace{0.8-\W_R(t)}_{\loss}\ \le\ \frac{52}{26-\ln27}X_R+2\diff .\quad}\label{eq:main}
+\end{equation}
+这里 $\W_R$ 是允许已知态区内任意循环幺正时的最大平均可提取功，$X_R=I(R{:}B)+\D{\rho_B}{\tau_B}$。式中 $I$ 是互信息，$D$ 是量子相对熵。如果整个外界仍为同一热态，$X_R$ 就只剩跨区互信息。对于这个初态族，任何正互信息都足以证明相对初始满额的严格功损，不需要等到互信息大于某个正门槛。
+
+\paragraph{如何理解限制？} 第九轮特定量子链的 $0.8\to0.5875$ 是一次精确求值，不是所有模型共有的数。式\eqref{eq:main}给出一般界，不声称功随时间单调。十比特反例表明，平均能量不变与整个能量分布不变有本质区别。
+
+\paragraph{阅读顺序。} 先看第\ref{sec:family}、\ref{sec:upper}节的适用范围和取功方法，再看第\ref{sec:ex}、\ref{sec:limit}节的反例。第\ref{sec:general}节给出可用于其他初态的判据，第\ref{sec:sharp}节证明左端常数不能统一提高。
+
+\pg{1.35}
+\section{一般判据：不同的热权比需要不同的能量位移}\label{sec:general}
+考虑有限维系统，端点 $H=H_R+H_B$，$\tau_J=e^{-\beta H_J}/Z_J$，$0<\beta<\infty$。初态 $\rho_R^0\otimes\tau_B$，$\rho_R^0$ 满秩且与 $H_R$ 对易。任取 $[U,H]=0$，演化后记为 $\rho$。在不同时间点分别用独立制备的样品取功。允许任意区内循环幺正，不接新热浴，不读外侧反馈，不扣控制成本。取功幺正不要求守能。最大平均功由被动态排序给出\cite{abn}：
+\[
+ \W_R(\sigma)=\Tr(H_R\sigma)-\min_V\Tr(H_R V\sigma V^\dagger),\qquad
+ \loss=\W_R(\rho_R^0)-\W_R(\rho_R).
+\]
+最小值由谱降序与能量升序配对达到。这是单份态的平均值，不是单次确定功。守能性保持总热参考态。相对熵的分解\cite{iso}给出（$D$ 以 nat 计）
+\begin{equation}
+ X_R:=\D{\rho_R^0}{\tau_R}-\D{\rho_R}{\tau_R}=\D{\rho}{\rho_R\otimes\tau_B}=I(R{:}B)+\D{\rho_B}{\tau_B}.\label{eq:book}
+\end{equation}
+\paragraph{定理一（充分判据）。} 在区内初态与能量的共同本征基上写 $p_i=g_i x_i$，其中 $g_i=e^{-\beta E_i}/Z_R$。称 $x_i$ 为热权比。记全部能差为 $\HH=\{E_i-E_j\}$。选同一个 $\kappa>0$，定义
+\[
+ F(x,d)=xd-\kappa(e^{\beta d}-1),\quad m(x)=\max_{d\in\HH}F(x,d),\quad h(x,z)=x\ln(x/z)-x+z.
+\]
+若同一置换 $\pi$ 能对\emph{每个} $i$ 实现 $F(x_i,E_i-E_{\pi(i)})=m(x_i)$，且任一 $d$ 至多对一种不同的初始热权比最优，则存在 $c>0$ 使 $\loss\ge cX_R$。取 $z_d$ 为以 $d$ 为最优的那种比值；如无，任选正数。可取所有 $x_i\ne z_d$ 上 $[m(x_i)-F(x_i,d)]/h(x_i,z_d)$ 的最小值。平凡的单一热权比情形另行排除。
+
+\paragraph{证明。} 对任何置换，$\sum_i g_i(e^{\beta d_i}-1)=0$，因为 $g_i e^{\beta d_i}=g_{\pi(i)}$。所以按 $g_i$ 加权的 $F$ 之和恰为取功。令 $\Phi$ 为约化演化，它保热态\cite{tm}，输出与 $H_R$ 对易。在每个简并能级内分别对角化初末态，末态本征值记为 $g_jy_j$。令 $M_{ij}=g_i\bra j\Phi(\ket i\bra i)\ket j$，则两边缘为 $g_i,g_j$ 且 $\sum_iM_{ij}x_i=g_jy_j$。这些权重是证明工具，不要求中间测量。对末态最优置换的位移 $d_j$，由 $F$ 对第一个变量的仿射性有
+\begin{align*}
+ \loss&=\sum_{ij}M_{ij}[m(x_i)-F(x_i,d_j)]\ge c\sum_{ij}M_{ij}h(x_i,z_{d_j})\\
+ &=c\big[X_R+\textstyle\sum_j g_j h(y_j,z_{d_j})\big]\ge cX_R .\tag*{$\square$}
+\end{align*}
+
+\pg{1.31}
+\section{一个非热源：不需要一维、近热或首次到达}\label{sec:family}
+\paragraph{定理二。} 取 $R=S A$，$H_R=\hat n_S+H_A$，$\hat n_S=\ket1\bra1$，$H_A$ 的所有能差均为整数，简并任意。$H_B$ 为任意有限维哈密顿量。令
+\[
+ \rho_R^0=\diag(1-p,p)\otimes\tau_A,\quad r=e^\beta,\quad q=\frac1{1+r},\qquad
+ \frac12<p\le\frac{r^2}{1+r^2} .
+\]
+对任意守能演化、每一个时刻，$\W_R(0)=2p-1$ 且 $\loss\ge cX_R$。常数只与 $p,q$ 有关。用本节的 $a,b$ 表示两种热权比，而非前几轮的门参数：
+\begin{equation}
+ a=\frac{1-p}{1-q},\quad b=\frac p q,\quad
+ \gamma=\frac{\sqrt{p(1-p)}}{1-q},\quad \kappa=\frac{r\gamma}{r-1} .\label{eq:par}
+\end{equation}
+\paragraph{证明。} $F(x,d+1)-F(x,d)=x-\gamma r^{d+1}$。由 $1<\sqrt{p/(1-p)}\le r$ 可得 $\gamma/r\le a<\gamma$ 及 $r\gamma<b\le r^2\gamma$。故低比值 $a$ 在 $d=-1$ 最优，高比值 $b$ 在 $d=1$ 最优；边界处可以并列，但两组最优位移仍不相交。翻转 $S$ 正好同时实现这两个选择，因此是最优的。为把定理一中的常数写成不依赖维数的形式，分别取
+\begin{center}\begin{tabular}{cccc}\toprule
+末态使用的位移 & $z_d$ & 初态比值 & $m(x)-F(x,d)$ 的下界\\\midrule
+$d\le-1$ & $a$ & $b$ & $2b-(1+r)\gamma$\\
+$d\ge 1$ & $b$ & $a$ & $(1+r)\gamma-2a$\\
+$d=0$ & $1$ & $a$ & $\gamma-a$\\
+$d=0$ & $1$ & $b$ & $b-r\gamma$\\\bottomrule\end{tabular}\end{center}
+前两行由单调性取 $d=-1,1$。未列的同值项只须非负。将最后一列除以各自的 $h(x,z_d)$ 并取最小即得 $c$。\hfill$\square$
+
+\paragraph{代入项目参数。} $p=.9,q=.25$ 恰处上端点，$a=2/15,b=18/5,\gamma=2/5$。四项约为 $.666798,.440448,.445921,1.193221$。第二项最小，给出式\eqref{eq:main}左端。排序经有理对数区间复核。这里没有要求系统已近热、环境能量分散或演化局域。
+
+\paragraph{还可以放宽整数条件。} 令 $L=\ln[p/(1-p)]/\beta$。若 $p>1/2$ 且无正能差严格介于 $1$ 与 $L$ 之间，取 $\kappa=(b/r)(L-1)/(r^{L-1}-1)$，$L=1$ 取极限。则 $F(b,1)=F(b,L)$，$F(a,-1)=F(a,-L)$。严格凹性给出相同的最优方向；$L=1$ 时由导数直接验证。此时用定理一重算常数，不能照搬整数谱系数。
+
+\pg{1.28}
+\section{怎样把自由能界转化为实际可达到的取功？}\label{sec:upper}
+\paragraph{定理三。} 取定理二的初态。记 $P_k$ 为 $H_R$ 的能量 $k$ 投影，$\diff=\frac12\sum_k|\Tr[P_k(\rho_R-\rho_R^0)]|$。注意它不是平均能量差。令 $\lambda=b-a$，则
+\begin{equation}
+ \loss\le\frac{2\lambda}{h(a,b)}X_R+2\diff .\label{eq:upper}
+\end{equation}
+\paragraph{第一步：区内谱只需一个 $[0,1]$ 上的变量。} 全局热态 $\Omega=\tau_R\otimes\tau_B$。令
+\[
+ K=U(\hat n_S\otimes\id)U^\dagger,\quad M=\Tr_B[(\id\otimes\tau_B)K],\qquad
+ \rho=\Omega(a\id+\lambda K),\quad \rho_R=\tau_R(a\id+\lambda M).
+\]
+$0\le M\le\id$ 且与 $H_R$ 对易，按热权取 $M$ 的本征值 $x$，$\mathbb E x=q$。令 $g(y)=y\ln y$，$V=\mathbb E[x(1-x)]$。由于初态比值仅为 $a,b$，
+\begin{equation}
+ X_R=\mathbb E[(1-x)g(a)+xg(b)-g(a+\lambda x)]\ \ge\ h(a,b)V .\label{eq:curve}
+\end{equation}
+证明只需令 $t=1-x,\ z=1-a/b$。方括号等于 $b\sum_{j\ge2}z^j(t-t^j)/[j(j-1)]$。逐项用 $t-t^j\ge t(1-t)$，系数之和恰为 $h(a,b)$。
+
+\paragraph{第二步：给出幺正，而非仅估计。} 在每个能级 $k$，设每态热权为 $w_k$，源比特为1的子空间维数为 $m_k$。将该级中 $M$ 最大的 $m_k$ 个本征值放入这个子空间，其和记作 $T_k$；该级所有本征值之和为 $s_k$。这一步是区内守能幺正。随后翻转源比特。翻转前源比特激发概率为 $p'=p-\lambda\sum_k w_k(m_k-T_k)$。
+
+因 $0\le x_i\le1$，有 $\sum_{i\in k}x_i^2\le T_k+(s_k-m_k)_+$：把总量 $s_k$ 的权重逐个放在最大的 $x_i$ 上，每项至多放1，余量的单位收益不超过1。因此
+\begin{align*}
+ m_k-T_k&\le\sum_{i\in k}x_i(1-x_i)+(m_k-s_k)_+,\\
+ \loss&\le 2(p-p')\le2\lambda V+2\diff .
+\end{align*}
+第二行用到 $\lambda\sum_k w_k(m_k-s_k)_+=\diff$，因为两组能量概率都归一。代入式\eqref{eq:curve}即得上界。\hfill$\square$
+
+\paragraph{应用。} $\diff=0$ 时，功损与自由能损失在常数因子内等价。第九轮的首次到达例中，同层 C、Y 的占据概率相同，且 C 等效于区内守能演化，故两支都满足这个附加条件。这里不需要把不同时间的全链占据串概率误认为相同。
+
+\pg{1.33}
+\section{为什么下界系数 0.440447857… 不能再提高？}\label{sec:sharp}
+考虑原参数 $p=.9,q=.25$。所有站都可取单位能隙比特，且只允许本节例子在 $R$ 内\emph{同一个总能量子空间}重排。外界的完整边缘态不变，故 $X_R=I(R{:}B)$、$\diff=0$。下面证明即使在这个更窄的类中，下界常数也已最优。
+
+\paragraph{给一个低权重态换基。} 取 $R$ 有 $m+1=2^l$ 个比特，$l\ge2$，其中一个是源。在能量 $m$ 的空间，源激发的态有 $m$ 个，源未激发的态只有一个。记每个基态热权为 $w$，初始概率分别是 $bw$ 和 $aw$。在外界经典标签的控制下，把低比值向量旋到一组随机方向，使其平均投影为 $\id/(m+1)$，其余能量空间不动。则这一层所有输出比值均为 $y_m=(mb+a)/(m+1)$。因此
+\begin{equation}
+ X_R/w=mb\ln(b/y_m)+a\ln(a/y_m)\longrightarrow h(a,b) .\label{eq:sharpX}
+\end{equation}
+极限可由 $y_m=b-(b-a)/(m+1)$ 直接展开。
+
+\paragraph{不用额外的均匀标签。} 用 $3l$ 个同温热比特作为 $B$。每组三比特，按激发数为0、1、至少2分为三类，概率为 $(27,27,10)/64$。相位分别取 $\phi,-\phi,\pi$，其中 $\cos\phi=5/27$，则 $\mathbb E e^{\mathrm i\phi_{\rm tag}}=0$。给能量 $m$ 子空间选一个 $l$ 比特的逻辑编号，将低比值向量旋到
+\[
+ \bigotimes_{j=1}^{l}\frac{\ket0+e^{\mathrm i\phi_j}\ket1}{\sqrt2} .
+\]
+每一逻辑比特的平均投影为 $\id/2$，独立平均后恰得单位阵除以维数。每一方向都能补成酉基。受控幺正不改变标签分布，故区外仍为热乘积。
+
+\paragraph{被动态的最后三层。} 以 $aw$ 为单位。先按源翻转得到初始被动态。能量 $m-1$ 内有 $m$ 个权重27及 $\binom m2$ 个权重9，能量 $m$ 内有一个9和 $m$ 个3，顶层有一个1。重排后，原来 $m$ 个27和一个1变成 $m+1$ 个 $27-26/(m+1)$，介于9与27之间。将它们全部放入 $m-1$ 层，挤出一个9至 $m$ 层，再移一个3到顶层。其余能级保持被动排序。就总概率而言，这相当于将原有顶层的1下移两级，补位的9与3分别上移一级。三层最小能量之差以 $aw$ 计为 $-2+9+3=10$。故
+\begin{equation}
+ \lim_{l\to\infty}\frac{\loss}{I(R{:}B)}=\frac{10a}{h(a,b)}=\frac{10}{26-\ln27}.\label{eq:opt}
+\end{equation}
+最优性针对所有维数和守能协议的统一常数，不是对某条特定链的最佳估计。
+
+\pg{1.28}
+\section{反例：怎样保持整个外界热态不变？}\label{sec:ex}
+现在问反方向：$I$ 很小是否保证损失也小？固定 $R$ 为七比特，首站是源，区外为 $n$ 个热比特，参数仍为 $.9,.25$。所有操作都在相同总激发数内进行。以下构造仅用于一般定理的边界，不预设最近邻门能在短时间实现它。
+
+\paragraph{先指定两个区域谱。} 令 $\omega_k=3^{7-k}/4^7$。初态 $\rho_R^0$ 中第一位为1的串比值为 $b$，称高串；为0则比值为 $a$。选出能量2的所有六个高串 $H_1,\ldots,H_6$，再选能量1的一个低串 $L$、能量3的九个低串 $L_{ij}$，$i,j=1,2,3$。在目标态 $\sigma$ 中对这些串把 $a,b$ 对调，热权 $\omega_k$ 不动。两组被选的热质量相同，能量一阶矩相同：
+\[
+ 6\omega_2=\omega_1+9\omega_3,\qquad 12\omega_2=\omega_1+27\omega_3 .
+\]
+于是 $\sigma$ 和 $\rho_R^0$ 的归一化、能量、热相对熵及熵都相同。注意两者的谱不同；并没有假定有限热环境可以无关联地产生 $\sigma$。
+
+\paragraph{给区外比特串配对。} 令 $C_\ell=\binom n\ell$，$C_{n+1}=0$。在每一层 $\ell$ 选出 $M_\ell=\min(C_\ell,\lfloor C_{\ell+1}/3\rfloor)$ 个母串 $\mu$。每个母串配三个不同的 $\ell+1$ 激发子串 $\nu_i$，不同母串不共用子串。对每条边做下面四个二能级旋转，转移概率均为 $v\in[0,1]$：
+\begin{align*}
+ (H_i,\mu)&\ \longleftrightarrow\ (L,\nu_i),\\
+ (H_{3+j},\nu_i)&\ \longleftrightarrow\ (L_{ij},\mu),\qquad j=1,2,3 .
+\end{align*}
+每组的两端等能。一个浴串可同时是母串和子串，因为两套所用区域标签不重叠。所有旋转构成直和。两端在 $R,B$ 上的串均不同，故旋转产生的非对角元在任一边缘都消失。
+
+\paragraph{为何浴完全复原？} 对母串，每边的概率变化正比于 $-\omega_2+3\omega_3=0$；对子串则为 $\omega_1-3\omega_2=0$。故每个浴串的边缘概率逐个不变，$\rho_B=\tau_B$，区域平均能量也不变。三个子串热权之和恰为母串热权。每个被选区域串的比值均以同一比例改变，因而
+\begin{equation}
+ \rho_R(f)=(1-f)\rho_R^0+f\sigma,\qquad f=v f_n,\qquad
+ f_n=\sum_{\ell=0}^n M_\ell 3^{n-\ell}/4^n .\label{eq:mix}
+\end{equation}
+
+\pg{1.17}
+\section{互信息完全相同，为什么还能取出不同的功？}\label{sec:limit}
+因为 $\rho_B=\tau_B$，式\eqref{eq:curve}给出
+\[
+ I(f)=6\omega_2\,[g(a)+g(b)-g(a+\lambda f)-g(b-\lambda f)]=I(1-f) .
+\]
+而局域取功由整个谱的排序决定。取 $n=3$，$f_n=9/16$。同一个十比特装置，只调旋转角度，得到下表。功值由128项有理数排序计算。
+\begin{center}\begin{tabular}{cccc}\toprule
+$v$ & $f$ & $I(R{:}B)$（nat，约）& $\W_R$（精确）\\\midrule
+$7/9$ & $7/16$ & .176850704433 & $213787/327680$\\
+$8/9$ & $1/2$  & .179093730818 & $26153/40960$\\
+$1$   & $9/16$ & .176850704433 & $204661/327680$\\\bottomrule\end{tabular}\end{center}
+\begin{figure}[ht]\centering\includegraphics[width=.97\linewidth]{figures/separation.pdf}
+\caption{左：实线和虚线分别对应 $f$ 的两支，黑点是表中等互信息的两行；空心点仅为极限。右：$v=1$，固定七比特区域，比较不同环境规模。方点是由功的凸性得到的下界。}\label{fig:sep}\end{figure}
+
+\paragraph{互信息趋零的反例族。} 令 $P_\ell=C_\ell 3^{n-\ell}/4^n$。二项分布单峰，故 $\sum_\ell\min(P_\ell,P_{\ell+1})=1-\max P_\ell$。取整损失最多为 $\tfrac23\sum_\ell3^{n-\ell}/4^n\le(3/4)^n$。因 $\max P_\ell=O(n^{-1/2})$，有 $f_n\to1$。$\sigma$ 各能级高比值态个数为 $(0,2,0,24,20,15,6,1)$。将 $b\omega_k$ 和 $a\omega_k$ 按相应重数排序，得到被动能量 $6991/4096$。于是
+\[
+ I(f_n)=I(1-f_n)\to0,\qquad \Delta W(f_n)\to\frac{2187}{20480},\qquad \Delta W(1-f_n)\to0 .
+\]
+这里 $\Delta W(f)=.8-\W_R(\rho_R(f))$。当 $f_n\ge1/2$ 时，两组都可在同一个浴上实现。极限由连续性得到；对有限 $n$ 还有 $\Delta W(f_n)\ge f_n\Delta W(1)$，因为最大平均功是线性函数族的上确界。此例排除了仅依赖互信息、与浴大小无关且在零点连续趋零的统一上界。此时 $\diff=6\lambda\omega_2 f$，并未趋零。
+
+\pg{1.34}
+\section{回到研究方向：多少个站点才够？}\label{sec:range}
+\paragraph{完全访问的充要条件。} 对定理二各有限装置，严格地有
+\begin{equation}
+ \boxed{\ \W_R(t)=2p-1\ \Longleftrightarrow\ X_R=0\ \Longleftrightarrow\
+ K(t)=K_R(t)\otimes\id_B\ }.\label{eq:support}
+\end{equation}
+第一项推出第二项来自正下界。若 $X_R=0$，则 $\rho=\rho_R\otimes\tau_B$。守能保证区内均能不变；全局幺正保持每个 $k$ 阶迹幂，约去 $\Tr\tau_B^k$ 得区内初末态等谱，故功也相同。最后的等价用 $\rho=\Omega(a\id+\lambda K)$ 和热态满秩直接消去 $\Omega$ 即得。因而算符 $U\hat n_SU^\dagger$ 的支撑决定能否取回满额。这不是关于任意初态的断言。
+
+\paragraph{近似访问。} 对同一时刻的嵌套区域 $R_j$，均含源且满足定理二。以绝对误差定义 $r_W(\epsilon)$ 为使功损至多 $\epsilon$ 的最小 $j$，$r_X(\eta)$ 为使 $X_{R_j}\le\eta$ 的最小 $j$。若含全链，二者都存在。令 $C=2\lambda/h(a,b)$。定理二和三给出
+\begin{equation}
+ r_X(\epsilon/c)\le r_W(\epsilon)\le \min\{j:C X_{R_j}+2\delta_{E,j}\le\epsilon\}.\label{eq:r}
+\end{equation}
+尤其 $r_W(0)=r_X(0)$。若各候选区域的能量分布均与初态相同，右边简化为 $r_X(\epsilon/C)$。对前几轮采用的份额 $f_j=(D_j-d_0)/(F_*-d_0)$，其中 $D_j$ 是区内热相对熵，$d_0$ 是当前系统热相对熵，$F_*$ 是初始总热相对熵。只要分母为正，就有 $X_{R_j}=(1-f_j)(F_*-d_0)$。不要把绝对误差与回收百分比混用。
+
+\paragraph{近热不是必要条件，也不能排除反例。} 在第\ref{sec:ex}节的七比特前再加一个作为系统的源比特，让原七比特和浴都从热态开始。先交换系统与七比特中的首站。此后系统严格独立、保持在热态。即使把这个系统也计入可取功区，按256项重新排序，$f_n\to1$ 时损失依然趋于 $6561/81920$ 而非零。此时在十比特例上增加这个系统，表中两种等互信息设置的区内功分别为 $53629/81920$ 和 $83911/131072$，依旧不同。
+
+\paragraph{固定大小与增长的环境不同。} 固定有限系统、环境与初态后，守能幺正群紧，$X_R,\loss$ 连续。若有 $X_R\to0$ 而损失不趋零，可取收敛子列违背式\eqref{eq:support}。第\ref{sec:limit}节否定的是与浴大小无关的统一逆推，不是上述有限维连续性。
+
+\pg{1.30}
+\section{不能把单副本结论说成普遍第二定律}\label{sec:limits}
+\paragraph{任意初态下，有关联也可能不损失功。} 取两个单位能隙比特作 $R$，第三个热比特作 $B$，$q=.25$。给定按 $00,01,10,11$ 排列的区域初态
+\[
+ \rho_R^0=\begin{pmatrix}.05&0&0&0\\0&.25&.10&0\\0&.10&.25&0\\0&0&0&.45\end{pmatrix} .
+\]
+当 $B=1$ 时对区域第一位做相位翻转。这个门严格守能，浴不变，两个条件态不同，故 $I>0$。单激发相干从 $.10$ 变成 $.05$，中间两项本征值从 $.35,.15$ 变成 $.30,.20$。但最大和最小本征值仍为 $.45,.05$。被动能量始终为 $1-.45+.05=.60$，区域均能为 $1.40$，所以功始终为 $.80$。这个初态并非前述单源加热环境的守能制备。
+
+\paragraph{源的参数条件不能随意删去。} 仍取 $r=3$，但取 $p=27/28$，$H_A=\diag(0,1,3)$，浴为能隙2的热比特。只交换 $\ket{1,0,1}$ 和 $\ket{0,3,0}$，中间标号是 $A$ 的能量。两端总能量都是3。按 $R$ 的六个能量 $0,1,3,1,2,4$ 排列，初始概率分子为 $(27,9,1,729,243,27)$，分母1036。将第四项的72转移给第三项，重新排序得 $\W_R:245/259\to248/259$。本例伴随热交换，只反驳无条件外推定理二。
+
+\paragraph{允许跨副本联合控制，结论会更普遍。} 令 $w_\infty(\rho_R)$ 为无限多个独立副本上的每份极限最大平均功。有限维、基态非简并时，等熵 Gibbs 极限\cite{af}给出
+\begin{equation}
+ w_\infty(\rho_R)=\Tr(H_R\rho_R)-e_R(S(\rho_R)),\qquad
+ e_R(s)=\Tr(H_R\tau_{\beta(s)}),\quad S(\tau_{\beta(s)})=s .
+\end{equation}
+取非负逆温分支，端点按极限理解。变分原理给等熵能量下界；反向把源的典型子空间嵌入熵略大、平均能量略高的热态典型空间，再取极限。此论证在激发能级简并时仍成立。$e_R$ 严格递增，内部导数为 $1/\beta(s)$。
+
+因此，对任意两个\emph{区域均能相同}的时刻，只要演化守能且全局熵守恒，就有 $S_R(t_2)-S_R(t_1)=\Delta I+\Delta D_B$，其中 $D_B=\D{\rho_B}{\tau_B}$，还用了区外均能相同。若区外态也相同，则渐近每份功严格下降当且仅当互信息上升。此结论不要求单一非热源，但不适用于只控制单份样品的原问题。
+
+\pg{1.39}
+\section{结论的层级、文献关系与复核}\label{sec:review}
+\paragraph{哪些是一般理论？} 最大平均功的被动态排序、热参考态下的相对熵分账、热操作保持 Gibbs 态以及多副本等熵极限分别以文献\cite{abn,iso,tm,af}为基础。零平均能量变化与功损可以并存\cite{binder}；跨区取功差和关联的关系也已有研究\cite{simon,salih}。不同于只看热相对熵，单副本还要扣掉被动态相对热态的偏离：
+\begin{equation}
+ \beta\loss=X_R+\D{P_t}{\tau_R}-\D{P_0}{\tau_R} .
+\end{equation}
+其中 $P_t,P_0$ 是两份区域态各自的被动态。这个等式本身不保证损失为正。以初始 $P_0$ 的偏离作粗估计，原参数需要 $X_R>.0724603\ldots$ 才保证严格下降。定理二在单源条件下消除了正门槛；旧界在较大 $X_R$ 时仍可能更紧。两种下界可直接取较大者。
+
+\paragraph{哪些是本补论的推导？} 本文先用能量位移给出充分条件，进而证明单源下界、最优常数和带有能量分布修正的上界。再用平衡交换构造反例，区分完全访问与近似访问。小关联与精确边缘恢复在关联催化理论中也有先例\cite{ss}。这里的反例只用同温热比特和守能幺正，考察的是单副本功损，不把一般状态转换结论当作证明。关于开放演化产生可提取功的条件，亦见预印本\cite{singh}。尚未排除已有等价定理，不作首创声明。
+
+\paragraph{独立复核。} 运行 \f{bash reproduce.sh check}。\f{src/verify.py} 用有理数检查被动态排序和常数的对数区间，逐个检查 $n=1,\ldots,12$ 的浴串交换及两侧边缘。十比特例另从完整复数幺正直接偏迹，两次计算对概率、功和互信息的最大差小于 $5\times10^{-15}$。720组独立的守能分块幺正测试包含简并、非等间隔和半整数浴谱，逐一检查双侧界；这是实现核查而非证明。\f{bash reproduce.sh paper} 编译报告。
+
+\paragraph{下一步的可检验问题。} 刻意设计的整体交换不等同于短时间、最近邻传播。应固定原链边界，分别记录 $X_R$ 与 $\diff$，判断第二次跨界时能量分布这一项是否必须保留；再研究局域性是否给出比式\eqref{eq:upper}更紧的逆向估计。任何关于原链长期功回流或不可逆性的主张都需要新的动力学证据。
+
+\clearpage
+\begingroup\small\linespread{1.18}\selectfont
+\bibliographystyle{unsrt}\bibliography{references}
+\endgroup
+\end{document}

@@ -1,0 +1,326 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=26mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Mutual information and ergotropy loss at the first boundary crossing of a number-conserving qubit circuit}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ket}[1]{\lvert #1\rangle}\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\diag}{\operatorname{diag}}\newcommand{\id}{\mathbb I}
+\newcommand{\E}{\mathbb E}\newcommand{\W}{\mathcal W}\newcommand{\Loss}{\Delta W}\newcommand{\Lcal}{\mathcal L}
+\newcommand{\lo}{\underline{y}}\newcommand{\hi}{\overline{y}}\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}\newcommand{\pp}{p_{+}}\newcommand{\pmc}{p_{-}}
+\newcommand{\xx}{x_{\max}}\newcommand{\old}{\mathrm{in}}\newcommand{\new}{\mathrm{out}}
+\newcommand{\num}[1]{\texttt{\detokenize{#1}}}
+\raggedbottom\setlength{\emergencystretch}{2em}\linespread{1.04}
+\title{Mutual information and ergotropy loss at the first boundary crossing of a number-conserving qubit circuit}
+\author{}\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We ask when a cut mutual information controls the loss of single-copy ergotropy with constants independent of size and gate parameters. A source qubit of excitation probability $p$ is prepared with a product environment of excitation probability $0<q<1/2$. A phase tag reaches the first uncontrolled site without changing its thermal marginal or the distribution of total energy in the controlled region. Excluding an identically zero signal, two-sided linear comparison holds exactly for $1/2<p<1$. The result survives activation by thermal spectators, even when flipping the source is not optimal. The proof locates cuts in the globally sorted spectrum. The classification also holds for arbitrary number-conserving evolution of a tagged memory and a thermal exterior, provided the source pair does not participate in that evolution. On the cold active branch, a four-qubit controlled region gives linear mutual information but quadratic work loss in the propagation probability. At $(p,q)=(0.9,0.25)$ we obtain a sharp lower coefficient $2/\ln27$ and a uniform upper coefficient below $0.831$ in gap units per nat. The optimal upper coefficient for three controlled sites is $0.78973777\ldots$.
+\end{abstract}
+
+\section{The question and the answer}\label{sec:question}
+For a state $\rho$ and a bare Hamiltonian $H$, the ergotropy is the largest average energy decrease achievable by a cyclic unitary on one copy \cite{abn}:
+\begin{equation}
+ \W(\rho,H)=\Tr(H\rho)-E_{\rm pas}(\rho),\qquad E_{\rm pas}(\rho)=\sum_i E_i^\uparrow\lambda_i^\downarrow(\rho).
+ \label{eq:work}
+\end{equation}
+The ordering follows by minimizing over the doubly stochastic change of basis between eigenvectors and energy vectors. No bath, feedback, or access across the cut is allowed at extraction. The optimizing unitary need not conserve energy. Control costs and deterministic single-shot work are not considered.
+
+The setting is a \emph{fixed} region $R=\{0,\ldots,m-1\}$ with $m\ge3$ and an exterior site $B=m$. Write $\rho^-$ and $\rho^+$ for independently prepared samples just before and just after the first possible arrival of the tag at $B$. The observables are
+\begin{equation}
+ \Loss=\W(\rho^-_R,H_R)-\W(\rho^+_R,H_R),\qquad
+ I=S(\rho_R^+)+S(\rho_B^+)-S(\rho_{RB}^+).\label{eq:loss}
+\end{equation}
+We use a unit gap and natural logarithms. Different $m$ describe different devices. We seek $0<c_-(p,q)\le c_+(p,q)<\infty$ such that $c_- I\le\Loss\le c_+I$ for \emph{every} device and allowed choice of gates. We call the comparison nonvacuous when some choice gives $I>0$.
+
+\begin{theorem}[Classification]\label{thm:class}
+For the circuit of Section~\ref{sec:circuit}, $0<q<1/2$ and $0\le p\le1$, the comparison is nonvacuous and holds if and only if $1/2<p<1$. More precisely, let
+\begin{equation}
+ r=(1-q)/q,\quad s=q(1-q),\qquad \pmc=\frac1{1+r^2},\quad \pp=\frac{r^2}{1+r^2} .\label{eq:r}
+\end{equation}
+\begin{enumerate}
+\item For $1/2<p\le\pp$ the initial ergotropy is $2p-1$. For $\pp<p<1$ it is strictly larger. In both cases Section~\ref{sec:cuts} gives positive finite comparison constants.
+\item For $\pmc\le p\le1/2$ the ergotropies vanish. Except at $p=q$, $I$ need not vanish. For $0<p<\pmc$ the input is active with thermal spectators, yet $\inf_{I>0}\Loss/I=0$ already at $m=4$.
+\item At $p=0,1$ the entropy has a nonanalytic small-mixing term that precludes a positive linear lower bound. For $p=q$ both quantities vanish identically.
+\end{enumerate}
+The same classification holds if only even $m\ge4$ are used, so that the final layer leaves the source marginal unchanged.
+\end{theorem}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.84\linewidth]{figures/regions.pdf}
+\caption{Analytic classification for positive finite bath temperature. The upper shaded regions exclude $p=1$ and include their mutual boundary $p=p_+(q)$. The lower curve is $p_-(q)$. The dotted line has no signal. Point Z is $(q,p)=(1/4,9/10)$.}\label{fig:region}
+\end{figure}
+
+No assumption of a nearly thermal source at the observation time, a dispersed energy profile, or near-perfect swaps enters the result.
+
+\paragraph{Relation to work transport.} Energy conservation alone is not an ergotropy balance \cite{binder,simon}. With $G=\W_{RB}-\W_R-\W_B$ the ergotropic gap, our loss is precisely $G^+-G^-$, the negative of the ergotropy gain in Eq.~(6) of Ref.~\cite{simon}: $\W_{RB}$ is conserved and $\W_B=0$ throughout this comparison. Importantly, $G^-$ need not vanish for a product input. For example, at $m=4$, $p=0.97$, $q=1/4$, sorting the spectra on four and five sites gives $\W_R^-=787/800$ and $\W_{RB}^-=6401/6400$, hence $G^-=21/1280$ despite $I^-=0$. The question concerns a change of gap rather than its final value. We do not require two thermal marginals as in Ref.~\cite{touil}.
+
+To see what remains to be bounded, consider the passive-state balance \cite{salih}. At the crossing, the entropy increase of $R$ equals $I$ and the energy of $R$ is unchanged (compare the entropy accounting in~\cite{iso}). If $P^\pm$ denote its passive states and $\beta=\ln r$, then $\beta\Loss=I+D(P^+\Vert\tau_R)-D(P^-\Vert\tau_R)$. Here $D$ is quantum relative entropy and $\tau_R$ the product Gibbs reference. The passive correction can cancel the leading entropy term. We control it by ordering eigenvalues, not by identifying work loss with $I/\beta$.
+
+\section{Circuit, fixed cut, and the conditional spectrum}\label{sec:circuit}
+Take qubits $0,\ldots,N$ with $N\ge m$, $H=\sum_{j=0}^{N}\hat n_j$, $\hat n=\ket1\bra1$, initially in $\diag(1-p,p)\otimes\tau^{\otimes N}$, $\tau=\diag(1-q,q)$. The gate $U(v,\phi)$ fixes $\ket{00}$, multiplies $\ket{11}$ by $e^{\ii\phi}$ and acts as $\sqrt{1-v}\,\id-\ii\sqrt v\,X$ in the one-excitation sector, with $X$ the swap within that sector. Layer one applies $U(a,0)$ on $(0,1)$. Layer two has \emph{zero exchange} ($b=0$); in the order $00,01,10,11$ it applies on $(1,2)$
+\begin{equation}
+ V_Y=\diag(1,e^{-\ii\theta},e^{-\ii\theta},1),\qquad
+ V_C=\diag(1,e^{\ii\theta},e^{\ii\theta},e^{2\ii\theta}) .
+\end{equation}
+$Y$ is studied below; $C$ is a control without conditional phase. Starting at layer three, use $U(u,\pi)$ on disjoint nearest-neighbour bonds starting at site 0 in odd layers and at site 1 in even layers. Here $a,u\in[0,1]$, $\theta\in\mathbb R$. The observation times are layers $m-1$ and $m$. All more distant sites factor out. No reset or measurement takes place during the evolution.
+
+Set $n=m-2$, $\Lcal=4a(1-a)\sin^2\theta$, and introduce the two likelihood ratios
+\begin{equation}
+ g_0=\frac{1-p}{1-q},\qquad g_1=\frac p q,\qquad D=\max(g_0,g_1),\quad A=\min(g_0,g_1).
+\end{equation}
+The scalar $D$ below is not relative entropy. Let $w_k=q^k(1-q)^{m-k}$ be the Gibbs weight \emph{per vector} of energy $k$ in $R$.
+
+\begin{lemma}[Paired mixing]\label{lem:pair}
+The $R$ energy distribution is unchanged by the crossing and $\rho_B^+=\rho_B^-=\tau$. For each of $2^n$ memory eigenvectors with $j$ excitations let $k=j+1$. Its four contributions to the spectrum of $R$ after the crossing are
+\begin{equation}
+ w_k\big(rg_0,\ D-\delta,\ A+\delta,\ g_1/r\big),\qquad
+ \delta=(D-A)\frac{1-\sqrt{1-4\Lcal\eta(1-\eta)}}2,\quad 0\le\eta\le1 .\label{eq:spec}
+\end{equation}
+The corresponding input spectrum is obtained by setting $\delta=0$. Only the middle pair changes. Its two entries carry the same energy $k$ before passive sorting. Consequently $\Loss\ge0$, and with $0\ln0=0$,
+\begin{equation}
+ I=\sum_{\rm pairs}w_k\,[D\ln D+A\ln A-(D-\delta)\ln(D-\delta)-(A+\delta)\ln(A+\delta)].\label{eq:mi}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Before the crossing the full disturbance is in $R$, up to an internal number-conserving unitary. Site 2 was initially a classical thermal label. Its marginal stays thermal after layer two. At each rightward step the new site is independent and thermal, so the two-site marginal on the advancing bond is $\tau\otimes\tau$ both before and after that gate. This does not imply independence from the earlier sites.
+
+Undo, in reverse order, the gates on the interior after they have left the advancing path. To see the factorization, gates strictly ahead of the path act on untouched thermal products and can be dropped. Each gate behind the path commutes past all later path gates, which act further to the right. What remains after layer two is the ordered product $V$ on $(2,3),\ldots,(m-1,m)$. Undoing the interior gates preserves both the spectrum and energy law of $R$. Define on the $n$ memory sites $2,\ldots,m-1$ the effect
+\begin{equation}
+ M=\Tr_B[(\id\otimes\tau)V(\hat n_2\otimes\id)V^\dagger].\label{eq:M}
+\end{equation}
+This positive contraction commutes with memory excitation number. Its eigenvalues are the $\eta$ in~\eqref{eq:spec}. The weighted partial trace follows by factoring the product Gibbs state out of the full density matrix: the initial likelihood operator is $g_0\id+(g_1-g_0)\hat n_0$, and all preparation gates commute with the Gibbs reference.
+
+Rephase the occupied basis at site $j$ by $(-\ii)^j$. The conditional one-excitation directions on the source pair in the order $(10,01)$ are $v_\pm=(\sqrt{1-a},\sqrt a e^{\pm\ii\theta})^T$, with squared overlap $1-\Lcal$. Within each memory block the relevant projector becomes $(1-\eta)v_-v_-^\dagger+\eta v_+v_+^\dagger$, of trace one and determinant $\Lcal\eta(1-\eta)$. This proves~\eqref{eq:spec}, including $g_1<g_0$. The unchanged sum within each pair proves the statement about the full energy law. Each pair change is doubly stochastic, so the passive energy cannot fall. The global entropy is invariant and $B$ stays thermal, hence $I=S(\rho_R^+)-S(\rho_R^-)$, giving~\eqref{eq:mi}.
+\end{proof}
+For $C$ both directions coincide, $I=\Loss=0$. In the rephased basis the later gates are real and both protocols have the same real part just after layer two. Their occupation-string probabilities therefore agree \emph{at each common time}, not necessarily across different times. For $u=1$ the path transports the tag to $B$ and $M=q\id$. More generally, the vacuum memory eigenvalue is $qu^n$: the only nonzero contribution to~\eqref{eq:M} in that sector transports a single excitation from site 2 to $B$ in $n$ hops. Thus for $0<q<1$ the $Y$ signal satisfies
+\[
+ I>0\quad\Longleftrightarrow\quad p\ne q,\quad \Lcal>0,\quad u>0 .
+\]
+Sufficiency follows from the vacuum term and strict entropy increase; for $u=0$ the propagated projector is diagonal and unchanged.
+
+\section{Global sorting with and without activation}\label{sec:cuts}
+Assume $1/2<p<1$ and $0<q<1/2$. Normalize by the smaller ratio $A=g_0$ and write
+\begin{equation}
+\begin{gathered}
+ z=D/A=r\,p/(1-p)>r,\quad x=\delta/A,\quad \xx=(z-1)/2,\\
+ F_z(x)=z\ln z-(z-x)\ln(z-x)-(1+x)\ln(1+x).
+\end{gathered}\label{eq:F}
+\end{equation}
+Throughout, $\langle f\rangle:=\sum_{\rm pairs} A w_k f(x)$, not a normalized expectation. In particular $I=\langle F_z\rangle$. The function $F_z$ is strictly concave, with $F_z(0)=0$ and $F_z'(x)=\ln[(z-x)/(1+x)]$. Thus
+\begin{equation}
+ x F_z(\xx)/\xx\le F_z(x)\le x\ln z.\label{eq:Fbasic}
+\end{equation}
+
+\paragraph{When does flipping work?} The input high and low populations at energy $k$ are $A w_k z$ and $A w_k$, with multiplicities $h_k=\binom{m-1}{k-1}$ and $l_k=\binom{m-1}{k}$. Out-of-range binomial coefficients are zero. After reversing the preparation and flipping the source, the possible ratios at an output energy $j$, in units $A w_j$, are $z/r$ and $r$. This arrangement is passive precisely when the larger is at most $r$ times the smaller, i.e. $r\le z\le r^3$. Necessity uses $m\ge3$: both types occur at energies 1 and 2. In the open range $r<z<r^3$ adjacent bands have a strict gap; they touch at $z=r^3$, and overlap above it. The other contact, $z=r$, corresponds to the excluded endpoint $p=1/2$. For $z>r^3$ the flipped state's low-weight energy-1 vector and high-weight energy-2 vector form an inversion. Swapping them extracts additional work. This activation by already present thermal sites is related to the standard passivity criterion \cite{virtual}; no additional ancillas are supplied.
+
+\begin{theorem}[Explicit uniform constants]\label{thm:constants}
+Let $\nu=\lceil\log_r z\rceil-1$, and define
+\begin{align}
+ (\lo,\hi)&=\begin{cases}
+ (\sqrt{z/r},\sqrt{z/r}),& r<z\le r^3,\\
+ (r,z/r^2),& z>r^3,
+ \end{cases}\label{eq:cuts}\\
+ \alpha&=\min(\lo-1,z-\hi),\qquad \xi=\min(r\lo-1,z-r\hi),\qquad
+ L(x)=\min(x,\alpha)+\min(x,\xi).\label{eq:margin}
+\end{align}
+Then $\alpha,\xi>0$ and
+\begin{equation}
+ \langle L\rangle\le\Loss\le 2\nu\langle x\rangle,\qquad
+ \boxed{\quad c_-=\frac{L(\xx)}{\xx\ln z},\qquad c_+=\frac{2\nu\xx}{F_z(\xx)}.\quad}\label{eq:constants}
+\end{equation}
+These estimates also hold for arbitrary simultaneous contractions of the indicated disjoint same-energy pairs, with the spectral entropy increase in place of $I$.
+\end{theorem}
+\begin{proof}
+Let $d_j=\sum_{k=0}^j\binom mk$ and let $K_j(v)$ sum the largest $d_j$ entries of a probability vector $v$. Summing the unit energy steps gives $E_{\rm pas}=\sum_{j=0}^{m-1}(1-K_j)$. A useful variational formula is
+\begin{equation}
+ K_j(v)=\min_b\left\{d_j b+\sum_i(v_i-b)_+\right\}.\label{eq:ky}
+\end{equation}
+A cut $b$ is optimal if at most $d_j$ entries exceed it and at least $d_j$ entries reach it, as follows by sorting. Inserting an input-optimal cut in the output expression gives a \emph{lower} bound on $K_j^- - K_j^+$.
+
+We claim that input-optimal cuts $b_j=A w_j y_j$ can always be chosen with $\lo\le y_j\le\hi$. In the flip-passive regime the interval
+\[
+ \max(1,z/r^2)\le y_j\le\min(r,z/r)
+\]
+fits between adjacent passive bands and contains $\sqrt{z/r}$. In the activated regime, the count of all high entries through energy $j+1$ and low entries through energy $j-1$ is exactly $d_j$, because $h_{j+1}=l_j$. Each counted entry is at least $r A w_j$; any entry strictly above $(z/r^2) A w_j$ is among those counted. This proves that the closed interval in~\eqref{eq:cuts} meets the optimal cut interval for each $j$. It does not presume that the flipped arrangement is optimal.
+
+For a single pair normalized to $(z,1)$, the decrease of the sum of its two positive parts at a cut $t$ is $\min(x,t-1,z-t)$ for $1\le t\le z$, and zero outside. In particular no cut contributes negatively. For a pair at energy $k$, use just the two distinct cuts $j=k$ and $j=k-1$, available since $1\le k\le m-1$. In units $A w_k$ these lie in $[\lo,\hi]$ and $[r\lo,r\hi]$, strictly inside $(1,z)$. Their contributions give~\eqref{eq:margin}. Summing the input-cut bounds proves the lower estimate.
+
+For the upper estimate, keep the input sorting permutation and assign the contracted values to those same positions. Break ties by smaller original energy first. A vector of energy $k$ cannot land more than $\nu$ levels away: all vectors at energies $\le k-\nu-1$ precede it and those at $\ge k+\nu+1$ follow it, since $r^{\nu+1}\ge z$. Thus a pair can cost at most $2\nu A w_k x$ under this feasible permutation. Optimizing can only reduce this cost. Finally $L(x)\ge x L(\xx)/\xx$ by concavity. Use~\eqref{eq:Fbasic} on both sides.
+\end{proof}
+
+\subsection{Tighter coefficients when the flip is passive}\label{sec:tighter}
+For $r<z\le r^3$, set
+\begin{equation}
+ H=z-\max(r,z/r),\quad J=\min(r,z/r)-1,\qquad U(x)=\min(x,H)+\min(x,J).\label{eq:U}
+\end{equation}
+In a fixed memory block the four relative probabilities are $(r,z-x,1+x,z/r)$. Put the largest on $00$ and the smallest on $11$. The block energy above its optimal input value increases by $U(x)$, since the largest drops by $\min(x,H)$ and the smallest rises by $\min(x,J)$. The input block ordering is globally passive in this parameter range. The output ordering need not be. It follows that $\Loss\le\langle U\rangle$. An alternative upper coefficient is
+\begin{equation}
+ c_+^{\rm block}=\max_{v\in\{\min(H,\xx),\min(J,\xx),\xx\}} U(v)/F_z(v).
+ \label{eq:block}
+\end{equation}
+Indeed, between successive breakpoints $U$ is affine and $F_z$ lies above the chord. Include the origin in constructing the chords, not in the ratio.
+
+Write $c=2/\ln z$. Since $L(x)=\min(2x,x+\min(\alpha,\xi),\alpha+\xi)$, a sufficient test for the improved lower bound $c I\le\Loss$ is
+\begin{equation}
+ c F_z(x_*)-x_*\le\min(\alpha,\xi),\quad c F_z(\xx)\le\alpha+\xi,
+ \qquad x_*=\frac{z-\sqrt z}{1+\sqrt z}.\label{eq:test}
+\end{equation}
+The first test maximizes $c F_z(x)-x$ by differentiation. The direction $2x$ follows from~\eqref{eq:Fbasic}. Whenever this test passes in the flip-passive range, $c$ is the \emph{optimal uniform lower coefficient}: choose $u=1$, $a=1/2$ and $\theta\to0$ through nonzero angles. All pairs have the same $x\downarrow0$, with $L=U=2x$ for sufficiently small $x$. This also works at fixed even $m$.
+
+For example, the sharp coefficient holds throughout the rectangle $3\le r\le16/5$, $25\le z\le27$ in the transformed coordinates, which has nonzero area in $(p,q)$. Indeed $z\le r^3$, $\alpha>7/4$ and $\xi>153/20$. At fixed $x$, $F_z(x)$ increases with $z$. Use $c\le 2/\ln25$, the tangent to $F_{27}$ at 4, and $\ln(23/5)<\tfrac12\ln25$. The maximum in the first test is at most $2[27\ln(27/23)-\ln5]/\ln25<7/4$; the second is at most $2 F_{27}(13)/\ln25<47/5$. The last two strict comparisons are equivalent to $27^{108}<23^{108}5^{11}$ and $27^{135}<14^{140}5^{47}$. No claim is made that this rectangle exhausts the sharp regime.
+
+\section{Failure mechanisms outside the inverted full-rank region}\label{sec:failure}
+\paragraph{Passive interval.} For $\pmc\le p\le1/2$ we have $D\le rA$. Every probability at energy $k$ is at least every probability at energy $k+1$, before and after the pair contractions. Both states are passive. When $p\ne q$, $u=1$ and $\Lcal=1$ give $I>0$ by strict concavity. When $p=q$ all states remain thermal.
+
+\paragraph{Cold active inputs.} Now $0<p<\pmc$, so $D=g_0>rA$, $A=g_1$. An unexcited-source vector at energy 2 outweighs an excited-source vector at energy 1, so the input is active despite a passive source. The multiplicities of the high and low entries are reversed relative to the inverted region. The following small device rules out a positive coefficient for each such fixed $(p,q)$.
+
+\begin{proposition}[Exact cold formula, $m=4$]\label{prop:cold}
+Write $\delta(t)=(D-A)(1-\sqrt{1-4\Lcal t(1-t)})/2$ and let $\delta_0=\delta(qu^2)$, $\delta_2=\delta(1-(1-q)u^2)$. For all $u,\Lcal\in[0,1]$,
+\begin{equation}
+ \Loss=w_1\min(\delta_0,D/r-A)+w_3\min(\delta_2,D-rA).\label{eq:cold}
+\end{equation}
+At fixed $\Lcal>0$ and $u\downarrow0$,
+\begin{align}
+ \Loss&=(D-A)\Lcal s^2 u^2+O(u^4),\nonumber\\
+ I&=8s^3(D-A)\Lcal\ln(D/A)\,u+O(u^2),\qquad
+ \frac{\Loss}{I}=\frac{u}{8s\ln(D/A)}+O(u^2).\label{eq:ratio}
+\end{align}
+\end{proposition}
+\begin{proof}
+There are two memory sites. In the real gauge the one-excitation gate on $(10,01)$ has rows $(\sqrt{1-u},-\sqrt u)$ and $(\sqrt u,\sqrt{1-u})$. Multiplying the two path gates in~\eqref{eq:M} gives eigenvalues $qu^2$ and $1-(1-q)u^2$ on the zero- and two-excitation memory sectors. On the central sector in the order $(10,01)$ the matrix is
+\[
+ \begin{pmatrix}
+ 1-u+qu^2 &(1-2q)(1-u)\sqrt u\\
+ (1-2q)(1-u)\sqrt u&u-(1-q)u^2
+ \end{pmatrix}.
+\]
+Its eigenvalues are
+\[
+ \eta_\pm=\frac{1-(1-2q)u^2\pm(1-u)\sqrt{(1-u)^2+4u(1-2q)^2}}2 .
+\]
+They lie between the two extreme-sector eigenvalues, since the square root is at most $1+u$. The square root defining $\delta(t)$ is the Euclidean norm of $(\sqrt{1-\Lcal},\sqrt{\Lcal}(1-2t))$, hence convex. By symmetry and concavity of $\delta$ and $\delta(0)=0$,
+\[
+ \delta(\eta_\pm)\ge\delta_0,\qquad \delta_0\le\delta_2\le r\delta_0.
+\]
+Put $H_k=Dw_k$, $L_k=Aw_k$; a tilde denotes a changed entry in an outer pair. The input passive bands are
+\begin{center}\begin{tabular}{cl}\toprule
+Passive energy & Entries (prefixes denote multiplicities)\\\midrule
+0 & $H_0$\\
+1 & $3\times H_1, H_2$\\
+2 & $2\times H_2,L_1,H_3,2\times L_2$\\
+3 & $L_2,3\times L_3$\\
+4 & $L_4$\\\bottomrule\end{tabular}\end{center}
+The two central pairs fit entirely in passive band 2. The largest and smallest single entries stay fixed. The largest five output entries sum to
+$H_0+2H_1+\widetilde H_1+\max(H_2,\widetilde L_1)$; the smallest five sum to $L_4+2L_3+\widetilde L_3+\min(L_2,\widetilde H_3)$. To check this, each changed central high is at most $\widetilde H_1$ by $\delta(\eta_\pm)\ge\delta_0$, and each changed central low is at least $\widetilde L_3$ by $\delta_2\le r\delta_0$. They also remain in $[L_2,H_2]$, and the changed outer pairs are internally ordered. The four cumulative sums in~\eqref{eq:ky} now give~\eqref{eq:cold}. Finally $\eta_-=4su+O(u^2)$ and $1-\eta_+=4su+O(u^2)$. Substitution into~\eqref{eq:mi} and~\eqref{eq:cold} proves~\eqref{eq:ratio}. In particular the central pairs contribute entropy at first order but no work loss at that order.
+\end{proof}
+
+\paragraph{Pure sources.} If $p=0$ or $1$, take $u=1$ and any fixed $m\ge3$. For small positive $\Lcal$ every pair has the same $\delta\downarrow0$. Its entropy gain divided by $w_k$ is $\delta\ln(1/\delta)+O(\delta)$, whereas keeping the input passive permutation costs at most $m\delta w_k$. This proves the endpoint failure and completes the proof of Theorem~\ref{thm:class}.
+
+\section{A quantitative benchmark and a rank improvement}\label{sec:Z}
+At $p=9/10$, $q=1/4$, the scaled block is $(3,27-x,1+x,9)/40$ times the memory thermal weight. Write $F=F_{27}$ and $0\le x\le13$. The input passive bands just touch. Equations~\eqref{eq:margin} and~\eqref{eq:U} reduce to
+\[
+ L(x)=\min(x,8)+\min(x,2),\qquad U(x)=x+\min(x,2).
+\]
+First we verify the scalar benchmark
+\begin{equation}
+ \frac{2F(x)}{\ln27}\le L(x)\le U(x)\le \frac{15F(x)}{27\ln27-28\ln14} .\label{eq:scalar}
+\end{equation}
+For $x\le2$ use the tangent at zero. For $2\le x\le8$, the tangent at 4 is below $(x+2)\ln(27)/2$: its slope $\ln(23/5)$ is smaller, and the comparison at 2 is $23^{25}5^3>27^{25}$. For $x\ge8$ use $F(13)<5\ln27$, equivalent to $14^{28}>27^{22}$. The two upper chords need only $4F(13)\le15F(2)$, or $27^{297}14^{112}\ge25^{375}3^{45}$. Thus the proposed scalar upper coefficient $0.9937730082\ldots$ works. Physical memory spectra allow a strict improvement.
+
+\begin{theorem}[Benchmark bounds]\label{thm:rank}
+Let $c_-^\star=\inf_{I>0}\Loss/I$ and $c_+^\star=\sup_{I>0}\Loss/I$ over all circuits at this benchmark, including odd $m$. Then
+\begin{align}
+ c_-^\star&=\frac2{\ln27}=0.6068261510\ldots,\nonumber\\
+ C_3:=\frac{34}{3F(13/3)+F(13)}&\le c_+^\star\le
+ C_{\rm r}:=\frac{79}{6F(11/3)+3F(13)}.\label{eq:star}
+\end{align}
+Here $C_3=0.7897377749\ldots$ is the exact optimal upper coefficient for $m=3$, and $C_{\rm r}=0.8307790546\ldots$. The last upper bound and the sharp lower coefficient also apply to the even-only family. The $m=3$ lower witness for the supremum is not an even-only witness.
+\end{theorem}
+\begin{proof}
+The lower coefficient follows from~\eqref{eq:scalar} and the small-phase limit. To improve the other side, restrict~\eqref{eq:M} to memory excitation $j$. Write $M_j=(1-q)P_{00,j}+qP_{11,j}$, where $P_{ee,j}$ is the terminal-$e$ compression of the propagated tag projector. Both are contractions. The terminal-zero compression has rank at most $\binom{n}{j-1}$: an initially occupied tag in total sector $j$ leaves only $j-1$ excitations on the other $n$ sites. Thus at most $\binom{n}{j-1}$ eigenvalues of $M_j$ exceed $q$. As $x\le26\min(\eta,1-\eta)$, each label with $x>13/2$ has $\eta>q$.
+
+Inject each such large label into a distinct parent label one excitation below it. Each label has at most one parent and at most one child. This partitions the eigenvectors into paths, including singletons. A root has $x\le13/2$; its successors have values $x_i>13/2$, and their thermal weights relative to the root are $3^{-i}$. This matching uses no external thermal sites.
+
+Start from the block assignment in~\eqref{eq:U}. Work in root units (its memory weight divided by 40). For the first successor, compare its $1+x_1$ entry with the root's $\max(3,1+x)$ entry, both assigned to source energy one in their respective blocks. They differ by one in total energy. For the second successor compare its $1+x_2$ entry at source energy one with the root's $\min(3,1+x)$ entry at source energy two. Again their total energies differ by one. Swap in each case only if advantageous. The swaps are disjoint. They save exactly
+\begin{equation}
+ 3^{-1}(x_1-y)_++3^{-2}(x_2-v)_+,\quad
+ y=\min(13,3\max(3,1+x)-1),\quad v=\min(13,8+9x),\label{eq:gains}
+\end{equation}
+with absent terms omitted.
+
+Let $G=U-C_{\rm r}F$. On $[13/2,13]$, $0\le G'\le1$, since $C_{\rm r}\ln(41/15)<1$. Therefore $G(x_i)-(x_i-y)_+\le G(y)$, and likewise for $v$. Also $G(13)>0$. For paths with zero, one, or at least two successors respectively, the following expressions upper-bound the contribution to $\Loss-C_{\rm r} I$ in root units:
+\begin{align*}
+ B_0(x)&=G(x),\qquad B_1(x)=G(x)+G(y)/3,\\
+ B_2(x)&=G(x)+G(y)/3+G(v)/9+G(13)/18 .
+\end{align*}
+The last term sums the entire possible geometric tail from $i=3$. All three functions are convex on each interval between consecutive rows of Table~\ref{tab:sign}. Hence the endpoint tests suffice. They are nonpositive, proving the bound.
+
+\begin{table}[htbp]\centering
+\caption{Signs for the rank argument. Entries are rounded for readability; zeros are exact.}\label{tab:sign}\smallskip
+\begin{tabular}{rrrrrr}\toprule
+$x$ & $y$ & $v$ & $B_0$ & $B_1$ & $B_2$\\\midrule
+$0$ &8&8&0&$-.3410$&$-.3180$\\
+$5/9$ &8&13&$-.2958$&$-.6368$&$-.2268$\\
+$2$ &8&13&$-.3366$&$-.6775$&$-.2675$\\
+$11/3$ &13&13&$-1.2301$&$-.4100$&0\\
+$13/2$ &13&13&$-1.4337$&$-.6136$&$-.2036$\\\bottomrule\end{tabular}
+\end{table}
+
+For $m=3$ there is one memory qubit. The two $\eta$ values are $u/4,1-3u/4$. Write $x_0,x_1$ for their contractions. By concavity, symmetry and $x(\eta)\le26\min(\eta,1-\eta)$,
+\[
+ 0\le x_0\le13/2,\qquad 0\le x_1\le T(x_0):=\min(3x_0,26-3x_0).
+\]
+Indeed $x(3u/4)\le3x(u/4)$, and $x(3u/4)+3x(u/4)\le26$. Put $G_3=U-C_3F$. Since $G_3(2)<0$ and $G_3$ is convex on either side of 2, the maximum on $[0,T(x)]$ is at most $\max(0,G_3(T(x)))$. Both $G_3(x)$ and $3G_3(x)+G_3(T(x))$ are nonpositive at $0,2/3,2,13/3,13/2$ and piecewise convex between these points. This proves the $m=3$ upper bound. At $u=2/3,\Lcal=1$ one gets $(x_0,x_1)=(13/3,13)$. The block ordering is then globally passive: the four output energy groups in units of $1/160$ are $(68)$, $(27,16,14)$, $(9,9,14)$ and $(3)$. The work loss is $34/160$ and $I=[3F(13/3)+F(13)]/160$.
+
+For completeness, all finite sign tests above can be checked without floating point. For $C=N/P$ multiply a linear combination $\sum_i a_i[U(t_i)-CF(t_i)]$ by $P>0$. Both choices of $P$ in~\eqref{eq:star} are rational linear combinations of logarithms of rationals. On collecting terms $\sum_j b_j\ln r_j$ and clearing denominators by $M$, compare $\prod_j r_j^{M b_j}$ with one. The same applies to the derivative test. The script \num{src/sharp.py} gives these integer tests and the full endpoint table.
+\end{proof}
+
+\section{Beyond nearest-neighbour propagation}\label{sec:bath}
+\begin{corollary}[Tagged thermal environment]\label{cor:bath}
+Keep the two preparation gates, with $V_Y$ at layer two. Let $B$ now contain any $h\ge1$ fresh thermal qubits. After tagging, apply an arbitrary unitary $V$ on the $n=m-2$ memory sites and $B$, commuting with their total number. Do not couple sites $0,1$ to that operation. A final number-conserving unitary within $R$ is allowed. Compare the state just after tagging to the final state, with $I=I(R:B)$ for the \emph{entire} exterior. Theorem~\ref{thm:class} and the constants of Section~\ref{sec:cuts} hold uniformly also in $h,V$. For $h=1$ the benchmark bounds of Theorem~\ref{thm:rank} hold as well.
+\end{corollary}
+\begin{proof}
+The joint marginal on the memory and $B$ just after tagging is $\tau^{\otimes(n+h)}$. It is invariant under $V$, although it may be correlated with $0,1$. Hence $B$ stays jointly thermal and $I$ is again the regional entropy gain. Replace $\tau$ by $\tau^{\otimes h}$ in~\eqref{eq:M}. The effect remains a positive contraction commuting with memory number, since simultaneous phase rotations commute with the propagated tag projector and the thermal state. The same two conditional directions therefore give~\eqref{eq:spec}, and the sorting proof needs nothing else. The original path with idle additional qubits is included. Its input just after tagging is equivalent to the pre-crossing state up to a number-conserving unitary on $R$, so all obstructions and lower-coefficient sharpness witnesses persist. For $h=1$ the compression rank argument is unchanged. If also $m=3$, the one-excitation block is a two-dimensional unitary with a common transition probability $u$ in both directions; $M$ again has eigenvalues $qu$ and $1-(1-q)u$. This proves the three-site statement too.
+\end{proof}
+This corollary compares two endpoints, not each intermediate encounter with the exterior. It permits arbitrary geometry in the tagged environment, not arbitrary interleaving with source dynamics. The optional final unitary can change the source marginal even for even $m$. For $h>1$ the single-exterior-qubit rank estimate is not invoked.
+
+\section{Temperature boundaries and scope}\label{sec:boundaries}
+At $q=0$ or $1$ the label is deterministic; the signal is zero. For $q=1/2$, $p\ne1/2$, use $u=\Lcal=1$. Let $N=2^m$ in this paragraph only, $e_i$ be the sorted energies of $R$, and $D=2\max(p,1-p), A=2\min(p,1-p)$. The initial spectrum has half of its entries at each of $D/N,A/N$. The output has one quarter at each extreme, and the middle half at $1/N$. Hence
+\[
+ I=(D\ln D+A\ln A)/4,\qquad \Loss=\frac{D-A}{N}\sum_{i=N/4+1}^{N/2}(m/2-e_i).
+\]
+The energy distribution under counting measure is $\mathrm{Bin}(m,1/2)$. By the central limit theorem its $1/4$ and $3/8$ quantiles are each $m/2-\Theta(\sqrt m)$. Keeping just that subinterval already gives a diverging lower estimate on the loss; summing up to the median gives $O(\sqrt m)$. No finite size-independent upper coefficient exists. The case $p=q$ remains trivial.
+
+For a population-inverted environment $1/2<q<1$, the classification is reflected by $(p,q)\mapsto(1-p,1-q)$. To see this without assuming a gate symmetry, complement all output bits on the tag path. Conjugating a propagation gate by $X\otimes X$ gives $-(Z\otimes Z)U(u,\pi)$ with Pauli $Z$. Extra $Z$ phases can be moved to input and output boundaries: at each overlap insert a matching $Z$ on the fresh input, using $[U,Z\otimes Z]=0$. Equivalently the two paths differ only by product diagonal phases on their inputs and outputs. The tag projector is complemented, so the reflected memory effects are unitarily equivalent to $\id-M$ with memory charges relabelled $j\mapsto n-j$. The contractions are unchanged by $\eta\mapsto1-\eta$. Equation~\eqref{eq:spec} then interchanges the two outer entries and preserves the multisets of probabilities. Within each protocol the input and output energy means agree, so the losses agree. Individual ergotropies need not agree under reflection. This is an algebraic extension, not a positive-temperature bath assumption.
+
+\section{Checks and interpretation}\label{sec:checks}
+\begin{figure}[htbp]\centering\includegraphics[width=.96\linewidth]{figures/limits.pdf}
+\caption{Fixed $m=4$. Left: the lower coefficient is approached with $u=1$ as phase contrast decreases. Right: the cold ratio tends to zero even for an active input. The dashed line is the leading term in~\eqref{eq:ratio}. These panels use 96-digit arithmetic and all 16 regional probabilities, not the asymptotic formula for the plotted points.}\label{fig:limits}
+\end{figure}
+\begin{table}[htbp]\centering
+\caption{Direct complex-gate calculation for $m=4,q=1/4,u=\Lcal=1$. Energies are in gap units. The last row would be misestimated by assuming that the initial work was $2p-1=0.94$.}\label{tab:direct}\smallskip
+\begin{tabular}{rllrrr}\toprule
+$p$ & Regime & $\W_R^-$ & $\W_R^+$ & $I$ (nat) & $\Loss$\\\midrule
+$.05$ & Cold active & $.03125$ & $.0046875$ & $.062476$ & $.0265625$\\
+$.42$ & Passive & $0$ & $0$ & $.024272$ & $0$\\
+$.75$ & Flip & $.5$ & $.28125$ & $.178613$ & $.21875$\\
+$.90$ & Touching bands & $.8$ & $.5875$ & $.298928$ & $.2125$\\
+$.97$ & Activated & $.98375$ & $.7475$ & $.375536$ & $.23625$\\\bottomrule\end{tabular}
+\end{table}
+
+The verification package separates three levels of evidence. First, the analytic classification uses no parameter sampling. Exact integer comparisons verify the finite logarithmic signs in the benchmark. Second, 1,024 additional tests use exact integer populations and rational thresholds on $3\le m\le10$; arbitrary paired contractions need not be realizable by the circuit. Third, 3,795 floating-point cases use the original complex gates on $m+1$ sites for $3\le m\le7$. They include controls, thermal and pure inputs, activated spectra, and both temperature signs. Direct partial traces, full regional diagonalization, and direct passive sorting are compared against a separately propagated memory projection. The maximum absolute spectral discrepancy was below $6\times10^{-16}$, the maximum mutual-information discrepancy below $1.8\times10^{-14}$, and the largest absolute residual among the recorded equalities and one-sided violations below $2.4\times10^{-14}$. A separate three-site direct calculation checks the saturating protocol of Theorem~\ref{thm:rank}. For Corollary~\ref{cor:bath} another 270 tests use 45 independent environment unitaries sampled by complex Gaussian QR within each excitation sector, $m=3,4,5$ and $h=1,2,3$. The largest recorded discrepancy in these tests is below $2\times10^{-15}$. Run \num{bash reproduce.sh check} for these tests. The decimal displays are not used to prove the theorems.
+
+In the nonvacuous positive region, one need not know the exact $I$ to certify work loss. For instance, apply a fixed product measurement to $R$ and $B$ on each test copy of the joint state. The paired classical outcomes have mutual information $I_{\rm meas}\le I$ by data processing. Thus $c_- I_{\rm meas}$ is a lower bound, not in general an upper bound; no measured copy or outcome is used for extraction.
+
+The special ingredient is the \emph{paired} same-energy change at the first crossing, not merely conservation of the mean or a small deviation of the source from thermal equilibrium. No bound here implies monotone decay at successive crossings of one device. The all-size optimal upper coefficient at the benchmark, and the extent to which later crossings retain this paired structure, remain open.
+
+\begingroup\small\bibliographystyle{unsrt}\bibliography{references}\endgroup
+\end{document}

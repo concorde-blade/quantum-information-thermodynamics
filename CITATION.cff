@@ -1,0 +1,6 @@
+cff-version: 1.2.0
+message: "Please cite this research archive and the commit you used."
+title: "Mutual information and ergotropy loss at the first boundary crossing"
+authors:
+  - name: concorde-blade
+repository-code: "https://github.com/concorde-blade/quantum-information-thermodynamics"

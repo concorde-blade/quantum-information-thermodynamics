@@ -1,0 +1,329 @@
+\documentclass[UTF8,fontset=fandol,zihao=-4,a4paper]{ctexart}
+\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={零净能流下环境关联与固定区域的最大平均可提取功},pdfauthor={开放量子系统研究项目}}
+\linespread{1.08}\raggedbottom\setlength{\emergencystretch}{2em}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ket}[1]{\lvert #1\rangle}\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\dd}{\mathrm d}\newcommand{\ii}{\mathrm i}\newcommand{\id}{\mathbb I}
+\newcommand{\C}{\mathrm C}\newcommand{\Y}{\mathrm Y}
+\newcommand{\src}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\KL}[2]{D\!\left(#1\middle\Vert #2\right)}
+\newcommand{\av}[1]{\langle #1\rangle_{\Omega}}
+\newcommand{\om}{\mathsf I}\newcommand{\Z}{\mathsf Z}\newcommand{\X}{\mathsf X}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\vk}{\mathopen|\Psi\rangle}
+\newcommand{\newpart}[1]{\clearpage\linespread{#1}\selectfont}
+\newcommand{\ew}{\mathcal W}\newcommand{\loss}{\Delta W}\newcommand{\ph}{\mathcal L}
+\title{零净能流下环境关联与固定区域的\\最大平均可提取功}
+\author{第九轮研究报告与理论最小量讲义}\date{2026年12月15日}
+\begin{document}\pagestyle{plain}\maketitle
+\begin{abstract}
+固定控制区为系统及前79个环境站。从第79到80层，系统已近热且状态不变，跨界净平均能流为零。两个相位协议在同一时刻给出相同的全链能量基概率，区域最大平均幺正取功却分别保持 $0.8$ 和从 $0.8$ 降至 $0.5875$。我们以被动态排序证明精确功值，并用三个不含系统的环境站独立认证严格下降。对更一般的制备，沿不同固定边界的首次到达步，功损由二阶转移矩阵在常数因子内确定。结论不涉及单次确定功，也不计控制装置的能耗。
+\end{abstract}
+\section{能量没少，为什么可取的功少了？}
+站0为系统。取单位能隙，固定 $R=\{0,\ldots,79\}$，不移动边界。在图示的五层内，区域能量始终为 $20.65$。Y 的最小可达能量却从 $19.85$ 升至 $20.0625$，故功损 $\loss=\ew_R(\text{前})-\ew_R(\text{后})=0.2125$。在第80层把站80也纳入控制，这笔差额就可全部取回。
+\begin{figure}[ht]\centering\includegraphics[width=.98\linewidth]{figures/device.pdf}
+\caption{同一台装置，Z 制备，$u=.9999$。实线为 C，虚线为 Y。左图完全重合，右图到第79层为止重合。第81层不跨这道边界。各点在不同副本上比较，不是每层都取功再继续演化。}\label{fig:device}\end{figure}
+
+\newpart{1.51}
+\section{模型、固定区域与零净能流}\label{sec:model}
+以站0和 $N$ 个环境比特组成开链，$H_0=\sum_{j=0}^N\hat n_j$，$\hat n_j=\ket1_j\bra1$，$k_{\rm B}=1$。令 $N\ge t$，研究第 $t$ 层的首次到达；图\ref{fig:device}取 $N\ge81$。初态为
+\[
+ \rho(0)=\diag(1-p,p)\otimes\tau^{\otimes N},\quad \tau=\diag(1-q,q),\quad
+ p=.9,\quad q=.25,\quad\beta=\ln3 .
+\]
+门 $U(v,\phi)$ 固定 $\ket{00}$，对 $\ket{11}$ 乘 $e^{\ii\phi}$，在单激发块作用 $\sqrt{1-v}\id-\ii\sqrt v X$，$X$ 交换 $\ket{10},\ket{01}$。第一层在 $(0,1)$ 上作用 $U(a,0)$。第二层取上轮的 $b=0$，只在 $(1,2)$ 上写入以下相位（按 $00,01,10,11$ 排列）：
+\[
+ V_{\C}=\diag(1,e^{\ii\theta},e^{\ii\theta},e^{2\ii\theta}),\qquad
+ V_{\Y}=\diag(1,e^{-\ii\theta},e^{-\ii\theta},1).
+\]
+以后每层在互不相交的最近邻键上施加 $U(u,\pi)$：奇数层从 $(0,1)$ 开始，偶数层从 $(1,2)$ 开始。无中间测量或复位。Z 制备指 $a=1/2,\theta=\pi/2$。取 $0\le a,u\le1$，另记 $\ph=4a(1-a)\sin^2\theta$。
+
+\paragraph{每台装置只比较同一道边界。} 对给定末层 $t\ge3$，固定 $R=\{0,\ldots,t-1\}$，$B=\{t\}$。用独立样品比较第 $t-1$ 层和第 $t$ 层。其他更远站始终为独立热态，可省略。并列展示不同 $t$ 时，比较的是一族装置，不能据此推断同一装置的长期演化。
+
+\paragraph{为什么跨界能量为零？} 第2层后站2的约化态为 $\tau$。若最右站为热态，它与新热站的联合输入便是 $\tau\otimes\tau$，守数门不改变这个两站边缘态。归纳知末步跨界键 $(t-1,t)$ 在门前、门后均为热乘积。它仍可与别处有关联。因此
+\begin{equation}
+ \Delta\langle H_R\rangle=-\Delta\langle H_B\rangle=0,\qquad
+ \Delta\rho_0=0\quad(t\text{ 为偶数}).\label{eq:zero}
+\end{equation}
+第二式是因为偶数层不碰站0，不是由第一式推出。零净平均交换不等于每次交换量都是零；对这对热站做两次能量测量，两个方向的交换概率各为 $q(1-q)u$。
+
+\newpart{1.50}
+\section{理论最小量：把平均能量、自由能和可提取功分开}\label{sec:work}
+给定已知态，允许在 $R$ 内实施任意幺正，取功前后的哈密顿量均为裸 $H_R=\sum_{j\in R}\hat n_j$，端点无跨界相互作用，不接新热浴，不读外区测量结果。局域指控制区域受限，不是只能逐站操作。若跨界耦合在取功时无法关掉，问题会不同\cite{salvia}。定义 ergotropy\cite{abn}
+\begin{equation}
+ \ew_R(\rho)=\Tr(H_R\rho_R)-\min_{V_R}\Tr(H_RV_R\rho_RV_R^\dagger).\label{eq:work}
+\end{equation}
+令本征值按降序为 $r_i$，能量按升序为 $E_i$。最小值为 $\sum_i E_i r_i$，对应的态称为被动态，记作 $P_R$。原因是幺正改变本征基后，对角概率是原谱乘双随机矩阵，而最小能量由把最大概率放入最低能级的置换达到。能级简并使最优基不唯一，不改变功值。
+
+\paragraph{为什么开始恰好能取 $.8$？} 第 $t-1$ 层，所有受扰动的站都在 $R$ 内。可以先在区内逆转守数电路，再翻转站0。其平均能量从 $.9$ 降到 $.1$。还要证明无法多取。令 $m=t$ 为受控比特数，$\Omega_j=q^j(1-q)^{m-j}$ 为 $j$ 激发扇区内\emph{每个}基态的热权重，$A=2/15$。翻转后在能量 $j$ 上的两个可能权重是
+\[
+ 9A\Omega_j\quad(n_0=0),\qquad 3A\Omega_j\quad(n_0=1).
+\]
+因为 $9A\Omega_{j+1}=3A\Omega_j$，已经被动。C 的站2在第2层不与前两站关联，末层非热支持最多到 $t-2$，故仍能在区内逆转到初态。于是
+\begin{equation}
+ \ew_R^\C(t-1)=\ew_R^\Y(t-1)=\ew_R^\C(t)=4/5 .\label{eq:C}
+\end{equation}
+
+\paragraph{为什么自由能只是上界？} 记 $D_R=D(\rho_R\Vert\tau^{\otimes m})$，对数取自然底。幺正不改变熵，因此\cite{salih}
+\begin{equation}
+ \beta\ew_R=D_R-D(P_R\Vert\tau^{\otimes m})\le D_R .\label{eq:free}
+\end{equation}
+即使把谱排好，被动态也未必是热态。这正是不能把相对熵损失除以 $\beta$ 直接当成功损的原因。测量见证只在另行制备的样品上做，并非借助测量反馈提高取功\cite{feedback}。
+
+\newpart{1.50}
+\section{不必先解出最优幺正：够用的测量判据}\label{sec:ent}
+\paragraph{一般充分条件。} 设热参考是乘积态，动力学保持总相对熵 $F_*$，初始控制区能执行某个已知流程取出平均功 $w$。末态若有 $I(R{:}\bar R)\ge J$、$D_{\bar R}\ge d$，则用相对熵的加法分解\cite{iso}与式\eqref{eq:free}得
+\begin{align}
+ F_*&=D_R+D_{\bar R}+I(R{:}\bar R),\nonumber\\
+ \ew_R(\text{前})-\ew_R(\text{后})&\ge w-\frac{F_*-J-d}{\beta} .\label{eq:witness}
+\end{align}
+因此 $J+d>F_*-\beta w$ 即充分。$J$ 可以只用两边各自子区的测量结果计算，数据处理不等式保证测量所得经典互信息不大于原量子互信息。测量可在同侧联合进行，但不可跨越分界做联合测量。
+
+\paragraph{本模型。} 取 $w=.8$，$d=0$。只有系统初态偏离热平衡，故
+\begin{align*}
+ F_*&=.9\ln(3.6)+.1\ln(2/15)=.9513501588616\ldots,\\
+ J_*&=F_*-.8\ln3=.0724603279271\ldots\ \mathrm{nat}.
+\end{align*}
+单凭第八轮已有的 Z 组结论，在 $u=.9999$ 的第24至80层，最外五站见证 $J>.11386$ 已足够。完整切口弦界 $J>.283007$ 给 $\ew_R^\Y(t)<.60836$。这两步都不需要本轮的三站计算或精确排序。第\ref{sec:moment}节复算弦界。
+
+\paragraph{严格限定“仅因关联”。} 控制区外末站始终为热态，完整链的功仍为 $.8$。区域功损 $\loss=.8-\ew_R^\Y(t)$ 等于全局与两侧分别取功之和的差，即该切口的 ergotropic gap\cite{simon}。按可提取功与被动态的恒等式\cite{salih}，
+\begin{equation}
+ \beta\loss=I(R{:}B)+D(P_R^{\text{后}}\Vert\Omega_R)-D(P_R^{\text{前}}\Vert\Omega_R).\label{eq:gap}
+\end{equation}
+式中 $\Omega_R=\tau^{\otimes m}$。本文所证的是：不需要跨界净能量，也不用把系统算入测量，环境内部关联就足以强制功损。它不是把全部功损逐项归因于某一对站，更不是说系统与环境之间没有关联。
+
+\newpart{1.30}
+\section{沿最右路径解码：从相位标签得到区域谱}\label{sec:tag}
+先用局域相位把 $\ket1_j$ 的基矢改为 $(-\ii)^j\ket1_j$。后续门在 $(10,01)$ 基的单激发块为 $\left(\begin{smallmatrix}\sqrt{1-u}&-\sqrt u\\\sqrt u&\sqrt{1-u}\end{smallmatrix}\right)$，全门为实。第2层站2相当于经典热标签。C 给站1写同一相位，Y 依标签0或1写 $-\theta$ 或 $+\theta$。对应的单激发方向为
+\[
+ v_\pm=(\sqrt{1-a},\sqrt a e^{\pm\ii\theta})^{\mathsf T},\qquad |v_+^\dagger v_-|^2=1-\ph .
+\]
+两支密度矩阵实部相同，因而每一层全链占据串的概率相同。更强地，实部在站2起初为独立热因子，其非热支持末层最多达 $t-2$。所以同层站 $t$ 的能量读数与全体前缀能量读数统计独立。\textbf{不同层整串概率不必相同。}
+
+\paragraph{解码不改变谱或能量。} 标签从站2到站 $t$ 必经 $n=t-2$ 个连续右行门。其余门要么作用于未扰动的热站，要么在最后一次接触路径后完全落在 $R$ 内，可按逆序撤销。令 $V$ 表示这条路径的酉，把标签投影传到终点再对末站取热偏迹：
+\begin{equation}
+ N'=\Tr_B[(\id\otimes\tau)V(\hat n_2\otimes\id)V^\dagger],\quad 0\preceq N'\preceq\id .\label{eq:N}
+\end{equation}
+$N'$ 作用于 $n$ 个记忆站，与其总数对易。令 $\eta$ 是其按记忆热权重抽取的本征值，$\mathbb E\eta=q$。令 $K=U_{\rm tot}\hat n_0U_{\rm tot}^\dagger$，$\Omega=\tau^{\otimes(N+1)}$。全态为 $\Omega(A\id+\lambda K)$，$\lambda=52/15$。热偏迹后，前两站单激发块中的投影变为 $(1-\eta)P_{v_-}+\eta P_{v_+}$，谱为 $1-h,h$，其中
+\begin{equation}
+ h=\frac{1-\sqrt{1-4\ph\eta(1-\eta)}}{2},\qquad x=26h .\label{eq:h}
+\end{equation}
+于是每个记忆本征态条件下的四个概率，按 $00$、单激发大、小本征值、$11$ 排列，恰为
+\begin{equation}
+ \boxed{\qquad (3,\ 27-x,\ 1+x,\ 9)/40 .\qquad}\label{eq:spec}
+\end{equation}
+乘以记忆热权才是完整区域的谱。条件下两源站的平均能量为 $1.15$，与 $x$ 无关。
+
+\paragraph{先算完全交换。} Z 组取 $u=1$。传播只是交换与局域相位，$t\ge5$ 时两源站和标签分别落在 $t-4,t-2,t$（源站次序可交换），包括系统在内的其他站都是独立热态。此时 $\eta=q$，丢掉标签后，源站对的降序谱为 $.5125,.225,.1875,.075$，最小能量是 $.5625$，可取 $.5875$。这一极限中连系统参与关联的可能性都排除了。第\ref{sec:plateau}节还要证明：把其余热站一起控制也不能取更多，且结论在非完全交换下仍成立。
+
+\newpart{1.44}
+\section{两个数如何替代整条传播路径？}\label{sec:moment}
+记 $s=q(1-q)=3/16$。第八轮的转移矩阵为
+\begin{equation}
+ T=\begin{pmatrix}u^2&4s(1-u)\\2u(1-u)&u\end{pmatrix},\qquad
+ S_n=(1,1)T^n\binom10,\qquad \mathbb E[\eta(1-\eta)]=s S_n .\label{eq:T}
+\end{equation}
+这里的 $S_n$ 是沿右行路径仍依赖于末站的算符平方权重，不是冯诺依曼熵。
+
+\paragraph{推导。} 把中心化的标签投影写成热加权单位向量 $\operatorname{vec}[(\hat n-q\id)\sqrt\tau/\sqrt s]$，称为 $Z$。另取 $I=\operatorname{vec}\sqrt\tau$ 及两个单位非对角矩阵元 $X_\pm$。每步接入一个 $I$，用实门共轭相应算符。记 $e=1-u$。直接按新右站的这组基投影并求平方和，得
+\begin{center}\begin{tabular}{lccc}\toprule
+输入 & 右站 $I$ & 右站 $Z$ & 右站 $X_\pm$ 合计\\\midrule
+$Z\otimes I$ & $e^2$ & $u^2$ & $2ue$\\
+$X_\pm\otimes I$ & $e/4$ & $4se$ & $u$\\\bottomrule\end{tabular}\end{center}
+落入 $I$ 的分量不再流出，不同算符荷的分量正交。故 $T$ 推进最后两组，末站取热偏迹保留 $1-S_n=\mathbb E(\eta-q)^2/s$。由 $\mathbb E\eta=q$ 得式\eqref{eq:T}。
+
+\paragraph{回到第八轮的熵界。} 定义 $g(y)=(A+\lambda y)\ln(A+\lambda y)$，$v=h(1-h)$，$G(v)=g(0)+g(1)-g(h)-g(1-h)$，$h\le1/2$。由式\eqref{eq:spec}，完整切口的 $I(R{:}B)=s\mathbb E G(\ph\eta(1-\eta))$。令 $d=\sqrt{1-4v}$，则 $G'(v)=2\lambda\operatorname{arctanh}(\lambda d/(2A+\lambda))/d$。展开为 $d^2$ 的正系数级数，可见 $G$ 递增且凹。用弦与原点切线得
+\begin{equation}
+ 4s^2G(\ph/4)S_n\le I(R{:}B)\le s^2\lambda\ln(27)\ph S_n .\label{eq:chord}
+\end{equation}
+对 Z，左系数大于 $.283012$。$u=.9999$ 时第80层 $S_{78}>.9999843$，故 $I>.283007$。$u=.93$ 时 $S_{78}>.357946$，$I>.101303$，仍超过功降门槛。列和不超过1，因而同一强度下更早到达的装置也满足相同下界。注意式\eqref{eq:chord}的量纲是 nat，不是能隙。
+
+\newpart{1.48}
+\section{被动态排序：为什么任何非零交换都能造成严格功损？}\label{sec:sort}
+\paragraph{定理一。} 对 $b=0$、任意 $a,\theta,u$，$t\ge3$，在首次到达步定义 $\loss=\ew_R^\Y(t-1)-\ew_R^\Y(t)$。取式\eqref{eq:h}的 $x$，有
+\begin{align}
+ s\ph S_n&\le\frac{\mathbb E[\min(x,8)+\min(x,2)]}{40}\le\loss,\label{eq:lo}\\
+ \loss&\le\frac{\mathbb E[x+\min(x,2)]}{40}\le\min\{\tfrac32s\ph S_n,17/80\}.\label{eq:up}
+\end{align}
+只要 $\ph>0$ 且 $u>0$，便有 $S_n\ge u^{2n}>0$，功严格下降。无需通过近热或能量分散筛选，也无需互信息大于第\ref{sec:ent}节的充分门槛。若 $\ph\le144/169$，则 $x\le8$，两条含期望的界重合，直接得到精确表达式。
+
+\paragraph{下界证明。} 令 $d_j=\sum_{i=0}^j\binom mi$，$K_j$ 为谱中最大的 $d_j$ 项之和。最小可达能量为 $\sum_{j=0}^{m-1}(1-K_j)$，因为每个能量 $k$ 要跨过 $k$ 个单位台阶。故 $\loss$ 是各 $K_j$ 前后减少量之和。对概率向量 $p$，
+\[
+ K_j(p)=\min_z\{d_j z+\textstyle\sum_i(p_i-z)_+\}.
+\]
+取初态的最优阈值 $z_j=3A\Omega_j$，这正是初态排序后相邻能级的相接值。把同一阈值代入末态，所得是 $K_j(\text{后})$ 的上界，因而给出功损下界。
+
+若记忆激发数为 $k-1$，记忆热权为 $p_M$，式\eqref{eq:spec}中改变的那对概率，单位为 $A\Omega_k=p_M/40$，从 $(27,1)$ 变为 $(27-x,1+x)$。仅两道阈值有效：
+\begin{center}\begin{tabular}{ccc}\toprule
+$j$ & $z_j/(A\Omega_k)$ & 两项正部和的减少量（同单位）\\\midrule
+$k-1$ & 9 & $\min(x,8)$\\
+$k$ & 3 & $\min(x,2)$\\\bottomrule\end{tabular}\end{center}
+其余阈值不低于27或不高于1。对 $p_M$ 加权求和即得式\eqref{eq:lo}的第二个不等式。这里没有假定各记忆块分别排序后就全局被动。
+
+\newpart{1.44}
+\section{区内可实现的取功与长时极限}\label{sec:long}
+\paragraph{上界证明。} 以记忆本征态为控制，对两个源站做联合幺正，无需读取记忆或外区。将最大值 $27-x$ 放到 $00$，最小值 $\min(3,1+x)$ 放到 $11$，其余放入单激发层。记忆不变。相比 $x=0$，条件被动能量增加 $[x+\min(x,2)]/40$。完整区域的最优排序只会做得更好，所以这是\emph{功损上界}。
+
+在 $0\le h\le1/2$，$x=26h$，按 $h=1/13,4/13$ 分段可核对
+\[
+ 40h(1-h)\le\min(x,8)+\min(x,2)\le x+\min(x,2)\le60h(1-h).
+\]
+又 $h\le\min(\eta,1-\eta)$，故 $\mathbb E[x+\min(x,2)]\le26q+2=8.5$。使用 $\mathbb E h(1-h)=s\ph S_n$ 即证定理一。\hfill$\square$
+
+\paragraph{长期结论的对象。} 固定 $0<u<1,\ph>0$，$T$ 严格正且两列和小于1，由 Perron--Frobenius 定理和功损的双侧界，
+\begin{equation}
+ \loss=\Theta(\rho(T)^{t-2}),\qquad
+ \rho(T)=\frac{u^2+u+(1-u)\sqrt{u^2+6u}}2<1 .\label{eq:rate}
+\end{equation}
+这是把控制边界放得越来越远时，每台装置在首次到达步的功损规律。它没有回答固定 $R=0,\ldots,79$ 在第82层以后的功是否继续下降。
+\begin{figure}[ht]\centering\includegraphics[width=.96\linewidth]{figures/rates.pdf}
+\caption{Z 组，纵轴为功损，对数刻度。灰带由式\eqref{eq:lo}与\eqref{eq:up}最外侧的上下界给出。每个横坐标是一个不同的固定边界；奇数层不附加系统状态不变的要求。}\end{figure}
+
+\newpart{1.41}
+\section{精确求出 0.5875：何时局部排序就是全局最优？}\label{sec:plateau}
+\paragraph{定理二（解析）。} 在 Z 组，若
+\begin{equation}
+ r_c=(1-u)\left\lfloor\frac{(t-1)^2}{4}\right\rfloor\le\frac13,\qquad t\ge3,\label{eq:cap}
+\end{equation}
+则 $\ew_R^\Y(t)=47/80$，$\loss=17/80$。这是精确值，不是对某个上界作数值取整。
+
+\paragraph{控制标签谱。} 将最右路径每一步的输出重新编号，右站仍叫飞行比特，左站成为记忆。按这个编号，门维持飞行占据时作用是对角收缩；改变它时，与新记忆站交换激发的振幅模为 $c=\sqrt{1-u}$。以飞行比特为块指标写路径酉 $V$，令 $B_{01}=\bra0 V\ket1$，$B_{10}=\bra1 V\ket0$。式\eqref{eq:N}成为
+\[
+ N'=(1-q)B_{01}B_{01}^\dagger+q(\id-B_{10}B_{10}^\dagger).
+\]
+将 $B_{01}$ 的每项按\emph{最后一次}改变飞行占据的门 $j$ 分组。此前是前 $j-1$ 步酉的 $11$ 块，之后是各步的 $00$ 对角块，都是收缩且不作用于第 $j$ 个记忆比特。故 $B_{01}=c\sum_j\sigma_j^+ M_j$，符号吸入 $M_j$。对记忆激发数分别为 $r,r+1$ 的单位向量 $v,w$，有
+\[
+ |\langle w|B_{01}|v\rangle|\le c\sum_j\|\hat n_jw\|\,\|(\id-\hat n_j)v\|
+ \le c\sqrt{(r+1)(n-r)} .
+\]
+不同 $r$ 的输出正交，反向同理。故两块的算符范数平方均不超过 $r_c$。于是 $\eta\in[(1-r_c)/4,(1+3r_c)/4]\subseteq[1/6,1/2]$。
+
+\paragraph{核验全局被动性。} Z 的 $v_\pm$ 正交，$h=\eta$。解码后只需在两源站上做同一个幺正：将 $(v_-,\ket{11},v_+,\ket{00})$ 依序映到 $(\ket{00},\ket{01},\ket{10},\ket{11})$，不必读取记忆。排列后四个概率为 $(27-26\eta,9,1+26\eta,3)/40$。乘记忆热权后，以 $A\Omega_j/3$ 为单位（$j$ 为排列后的总能量），系数为
+\[
+ 27-26\eta,\quad27,\quad3+78\eta,\quad27 .
+\]
+都在 $[14,42]$，而 $\Omega_{j+1}=\Omega_j/3$，相邻能带不能逆序。故已全局被动，$\mathbb E\eta=1/4$ 给 $\loss=(26/4+2)/40=17/80$。\hfill$\square$
+
+\newpart{1.31}
+\section{近热区间与最小的 Z 组装置}\label{sec:thermal}
+\paragraph{三个范围不能混用。} 式\eqref{eq:cap}给出 $3\le t\le80$ 只需 $u\ge4679/4680$。在 $u=.9999$ 时，单论精确功值可保证到 $t=116$；第117层不通过这个充分判据，不表示功值一定改变。系统近热另作核查，不沿用第七轮的峰值筛选。
+
+\paragraph{定理三（有限窗，近热部分为计算机辅助）。} 对 Z，任取
+\[
+ .999879\le u\le1,\qquad t=6,8,\ldots,80 .
+\]
+固定 $R=\{0,\ldots,t-1\}$ 比较末步前后。系统态不变且 $|n_0-q|<.000649$；$D(\rho_0\Vert\tau)<10^{-5}$。区域净能量变化为零，C 的功为 $.8$，Y 的功从 $.8$ 降至 $.5875$。其中 $u=.9999$ 一点可加强到 $|n_0-q|<.000065$。这不要求任何环境峰值限制。
+\begin{figure}[ht]\centering\includegraphics[width=.96\linewidth]{figures/thermal.pdf}
+\caption{左：系统偏差的逐层认证上界，点线为原近热门槛，实线覆盖上述整个 $u$ 区间。右：灰区是式\eqref{eq:cap}保证精确功值的范围，虚线是 $u=.9999$，不表示系统近热也核查到了第116层。}\end{figure}
+
+\paragraph{只用七比特就能核对。} 第3层后 Z 的实部对应 $K_{\rm re}=(\hat n_0+\hat n_1)/2$，令 $w_j=(n_j-q)/.65$。第4层 $w_0=1/2$、$w_1=(1-u)/2$，两站无实交换相干。所以 $w_0(5)=w_0(6)=(1-u^2)/2$。只要 $u\ge.9985$，这一步就严格近热且通过式\eqref{eq:cap}。固定 $R=0,\ldots,5$，第6站在外，在 $u=.9999$ 时 $n_0=.25006499675$、$E_R=2.15$。运行 \src{bash reproduce.sh lesson} 可直接对角化。第4层的系统未近热，因此这是 Z 组中满足上述要求的最早偶数末步，不是所有制备的最小性声明。
+
+\newpart{1.46}
+\section{只测环境三站：从联合基到逐站读出}\label{sec:measure}
+取 Z、$u=.9999$。记 $a'=t-4,\ b'=t-2,\ B=t$，三站均不含系统。以物理占据基测量前两者的联合基
+\[
+ 00,\quad \psi_\pm=(\ket{01}\pm\ii\ket{10})/\sqrt2,\quad 11,
+\]
+另在 $B$ 测能量。两边无联合量子操作。在第80层，三站是 $76,78,80$，Y 的联合概率如下。数值按显示精度四舍五入。
+\begin{center}\begin{tabular}{crr}\toprule
+$76,78$ 的结果 & $80=0$ & $80=1$\\\midrule
+$00$ & .059031195642 & .019677065214\\
+$\psi_+$ & .020611636992 & .166886043072\\
+$\psi_-$ & .502537671254 & .007497059676\\
+$11$ & .167819496112 & .055939832037\\\bottomrule\end{tabular}\end{center}
+\paragraph{联合基见证。} 记测量结果的经典互信息为 $J=\sum p_{ij}\ln[p_{ij}/(p_{i\cdot}p_{\cdot j})]$。第80层 $J=.288224538187338\ldots$ nat。在连续的 $t=5,\ldots,80$ 中本层最小，全部 $J>.28822$。逐层将未舍入下界代入式\eqref{eq:witness}，得
+\[
+ \ew_R^\Y(t)<.60361,\qquad \loss>.19639 .
+\]
+这一步只用初态可取的 $.8$ 和测量结果，不以定理二的精确功值为输入。
+
+\paragraph{不做纠缠基测量也够。} 在 $a'$ 测 Pauli $Y$，在 $b'$ 测 $X$，只保留两结果之积 $Z'=\pm1$；站 $B$ 仍测能量。$Y\otimes X$ 在单激发块的本征态正是上面的 $\psi_\pm$。给定 $B$ 的读数，$00,11$ 间没有相干，故
+\[
+ p(Z'=\pm1,B=j)=p_{\pm,j}+\tfrac12(p_{00,j}+p_{11,j}).
+\]
+在上述76个末层均有 $I(Z'{:}B)>.16979$ nat，故 $\ew_R^\Y(t)<.71141$。这是对同一份样品的三次局域测量，三站可以同时读。相位测量需要共享基准，不能称为只测能量。C 的末站与其余站独立，两种见证都给零。
+
+\newpart{1.23}
+\section{为什么最后四个连续站反而不够？}\label{sec:min}
+要说“最少测三站”，必须先指定所用的判据。这里指以 $B$ 为外侧、在内侧直接用子区互信息跨过 $J_*$ 的判据，不能预设未测站之间的动力学关系来推断完整态。
+
+\paragraph{漏一站的严格上界。} 记 $X$ 为 $a',b',B$ 以外的所有站，包含系统。由链式法则与数据处理，
+\begin{align*}
+ I(X b'{:}B)&\le I(b'{:}B)+I(X{:}a'b'B)\\
+ &\le I(b'{:}B)+F_*-D_{\rm meas} .
+\end{align*}
+其中 $D_{\rm meas}$ 是三站联合基概率对同一测量下热乘积参考概率的经典相对熵。交换两内站也成立。按下一节的整数计算，在 $5\le t\le80$ 的每个 Y 末态，$D_{\rm meas}>.92920656$，两个内站分别与 $B$ 的量子互信息均小于 $1.4\times10^{-10}$。因此只要缺其中任一站，哪怕保留其他全部站，互信息也小于 $.02215$ nat，达不到 $.07246033$ 附近的门槛。最后四个连续站恰好漏了 $t-4$。
+\begin{figure}[ht]\centering\includegraphics[width=.97\linewidth]{figures/witness.pdf}
+\caption{每台装置取偶数末层。左：两种测量的互信息下界、漏站上界和门槛。右：测量保证的最小功损与被动排序给出的精确值。线段连接不同装置。}\label{fig:witness}\end{figure}
+
+\paragraph{不作绝对最小性声明。} 若只让末站测能量，与单个内站合测时，守数性和对角概率独立使经典互信息为零。若允许两侧测相位并依赖模型，情况不同。第80层站76和站80的交换相干 $z$ 满足 $2|z|^2>2.365\times10^{-11}$，Pinsker 不等式给 $I(76{:}80)\ge2|z|^2$。由式\eqref{eq:chord}、\eqref{eq:lo}又有 $\loss\ge I(R{:}B)/(.65\ln27)$。因此微弱的两站信号原则上也可证\emph{严格正}，不能据此保证前述量级。
+
+\newpart{1.50}
+\section{三站数据如何复算，如何在实验中判定？}\label{sec:certificate}
+\paragraph{从头构造。} 直接存密度矩阵，不使用第八轮的转移结果或其他讨论提供的概率。在实规范中，第2层给定站2的取值，前两站对角元为 $(3,14,14,9)/40$。Y 的 $(10,01)$ 元在标签0、1时分别为 $+13\ii/40,-13\ii/40$；标签热权是 $3/4,1/4$。每次在右侧附加 $\tau$、过原门。当宽度超过5，迹掉最左一站。被删站在剩余时间内赶不上目标窗口，这里没有近似截断。更具体地，当前第 $s$ 层被删的最右站是 $s-5$；到 $t$ 最多到 $t-5$，仍在目标之外。
+
+\paragraph{精确数域与相位。} 在 $u=.9999$，单激发块系数为 $1/100,\sqrt{9999}/100$。\src{witness.py} 用四个任意精度整数记录每个复矩阵元实部与虚部的有理和根式系数，共用整数分母。每接热站分母乘4，每次双侧门共轭乘 $10^4$。输出时再以整数开方夹住 $\sqrt{9999}$，使用44位小数向外区间。两内站相距2，物理 $\psi_+$ 在实规范中对应 $\psi_-$，反之亦然。原始复门小链独立核对过这个行序。
+
+\paragraph{量子互信息上界。} 任一内站 $j$ 与 $B$ 的两站态只有交换相干 $z$，对角严格是乘积。令 $p_j=n_j$。由 $D(\rho\Vert\sigma)\le\Tr(\rho^2\sigma^{-1})-1$，取 $\sigma=\rho_j\otimes\tau$，有
+\[
+ I(j{:}B)\le |z|^2\left[\frac1{(1-p_j)q}+\frac1{p_j(1-q)}\right].
+\]
+第一条不等式可按两态本征基重叠平方展开，再逐项用 $\ln y\le y-1$。
+
+\paragraph{有限样本示范，不是实验结果。} 对逐站方案，令 $C=\mathbb E[\mathbf1_{Z'=+1}(B-q)]$，把 $B$ 当作0或1的读数。在已知 $p_B(1)=q$ 时，Pinsker 给 $J\ge8C^2$。理论表逐层 $C>.12001$。对预先指定的一台装置，若有一万份独立样品，Hoeffding 单侧95\%下界可用 $\widehat C-.01225$。若它大于 $.096$，即足以过门槛。未知热权、系统误差、初态标定和多重检验须另留余量；不能把理论概率当作真实观测。
+
+\newpart{1.34}
+\section{近热认证：从32个角节点覆盖连续区间}\label{sec:proof}
+\paragraph{要证什么？} 只需 $w_0=(n_0-q)/.65$。令 $d=\arcsin\sqrt{1-u}$，在 $[0,B_0]$ 取 $B_0=.01101$，因 $\sin B_0>.011$，包含定理三的区间。用热加权向量 $\Psi=\operatorname{vec}[(K-q\id)\sqrt\Omega/\sqrt s]$，其范数为1。$w_0$ 是一个单位积向量在 $\Psi$ 上的实振幅：站0投到 $(\hat n-q\id)\sqrt\tau/\sqrt s$，其余投到 $\sqrt\tau$。后续门实，故只需存实部。
+
+\paragraph{插值余项。} 第3至80层前向因果范围至多有 $2\sum_{j=2}^{40}j=1638$ 道双站门。每个作用在行或列上的门的任意阶导数范数至多1。乘积求导给 $|w_0^{(k)}(d)|\le3276^k$。把32个第一类 Chebyshev 零点移到 $[0,B_0]$，首一节点多项式的最大绝对值是 $2(B_0/4)^{32}$。因此插值余项至多
+\[
+ \frac{2(3276 B_0/4)^{32}}{32!}<2.78\times10^{-5} .
+\]
+\src{thermal.py} 在候选角两侧 $10^{-13}$ 用有理递推验证多项式异号，并查区间两两不交。用正弦七次多项式产生有理 $c$，取 $u=1-c^2$；角误差小于 $2\times10^{-13}$，振幅余量取 $10^{-9}$。
+
+\paragraph{为什么节点之间不会漏峰？} 在 $[-1,1]$ 写 $x_j=\cos\theta_j$，$\theta_j=(2j+1)\pi/64$，$0\le j<32$。由离散正交和 Cauchy--Schwarz，Lagrange 基满足
+\begin{align*}
+ \ell_j(x)&=\big[1+2\textstyle\sum_{k=1}^{31}\cos(k\theta_j)T_k(x)\big]/32,\\
+ \sum_j|\ell_j|&\le\sqrt{1+2\textstyle\sum_{k=1}^{31}T_k(x)^2}\le\sqrt{63}<8 .
+\end{align*}
+节点的 $|w_0|$ 连同张量误差最大不超过 $.000121065$。因此整个角区间、第5至80层均有
+\[
+ |w_0|\le8(.000121065+10^{-9})+2.78\times10^{-5}<.000997 .
+\]
+乘 $.65$ 得定理三；$D(\rho_0\Vert\tau)\le(n_0-q)^2/s$。中心点 $.9999$ 另在有理 $u$ 上独立计算，$|w_0|<.0001$。
+
+\paragraph{范围限制。} 此处只查近热，不要求能量分散和历史非负。近热不是功降的数学原因；它排除了“只是系统本身还热得多”的解释。所有有限窗口量均在未触及远端反射的条件下计算。
+
+\newpart{1.54}
+\section{误差预算、对照组与复算方法}\label{sec:check}
+\paragraph{张量截断不是证书。} 采用第七轮的后验整数核查。\src{tebd.py} 的浮点 QR 和奇异值分解只生成候选；\src{audit.py} 用 $P=2^{52}$ 的定点张量重算局域替换。中心点候选维数上限设80，插值节点设48，简并时可多留，验证实际维数不超过96。每条轨迹共6480次相邻替换，读数发生在该层向右扫完时，累计 $t^2$ 次；还要再向左扫以进入下一层。
+
+单项定点乘积按高低26位拆分。因因子模至多 $9P/8$，内维至多384，混合项低于 $2^{62}$。大平方和切换任意精度整数。门系数由有理数开平方向内截断。守荷分块后每个输出最多6项，门操作和纯规范变换的逐元取整余量分别用 $16/P,2/P$。程序比较理想局域更新与候选双站张量，取向上舍入的 Frobenius 范数，再加取整余量。因 $b=0,\theta=\pi/2$，可将第二层取实部等效为第一道门后抹去源站交换相干；这是范数不增的投影。虚部此后不贡献占据，并非实际对链做测量。
+
+每次检查新的等距张量 Gram 矩阵，逐元误差不超过 $1025/P$；所有外腿的范数放大不超过 $(1+96\cdot1025/P)^{81}<2$。所以每次把两倍局部残差加入总误差，初始与接热站另加 $2/P,8/P$。读出时只走零荷虚键，局部投影误差范数至多 $3\cdot96/P$，向量乘法舍入至多 $10/P$，末端中心范数小于2。两侧至多81步，另留 $10^7/P$。误差按三角不等式相加，不假设截断彼此独立。
+
+\paragraph{独立检验。} \src{check.py} 用原始复数门，直接构造3至8层的60对协议。检查完整区域谱、功损界、精确值、偶数末步系统状态、物理测量基和同层占据概率。最大绝对偏差低于 $1.3\times10^{-14}$。这些浮点比较只检查实现，解析结论不靠抽样成立。\src{witness.py} 在对数前把自变量按2的幂移至 $[1/2,2]$。对 $v=(x-1)/(x+1)$ 使用240项反双曲正切级数，统一截断余量 $2(4/5)^{481}/[481(1-16/25)]$，四则与整数开方均向外舍入。
+
+\paragraph{运行。} \src{bash reproduce.sh check} 复用定点轨迹，\src{full} 从零生成33条轨迹；\src{paper} 独立编译。随包给出计算前记录、节点、测量概率、图及脚本。不得关闭断言。
+
+\newpart{1.52}
+\section{反例检查与前人工作的边界}\label{sec:prior}
+\paragraph{零净能流本身不够。} $u=0$ 时，$t\ge3$ 对应 $S_n=0$。即使链内有相位记录，首次到达步也不会损失功。$\ph=0$ 同样如此；C 则是与 Y 在同一时刻占据统计相同的无损对照。反之，$u=.8,t=80$ 的 Z 组，$I(R{:}B)\le s^2\lambda\ln(27)S_{78}<.00973$ nat，远低于充分门槛，但功仍严格下降，落在 $.00453$ 至 $.00681$ 之间。判据失败与现象不存在是两回事。
+
+\paragraph{改变初态结构会怎样？} 若恢复第2层 $(1,2)$ 的交换 $U(b,0)$ 并取 $ab>0,u>0$，最外站获得过剩能量 $.65ab u^{t-2}$（第2层带出 $.65ab$，以后每步与新热站交换比例 $u$），零净能流前提被破坏。例如 $t=6,a=.5,b=.2,u=.9$，流出 $.0426465$。此时即便测出功降，也不能套用本轮的纯关联解释。
+
+\paragraph{已知结果。} 最大平均幺正取功及谱排序是已有理论\cite{abn}。Binder 等人的式(12)已给出能量不变而取功因退相干下降的单比特例子\cite{binder}。Perarnau-Llobet 等讨论局部热态和纯关联储功，甚至能量基布居可以与热乘积相同\cite{per}。Ali 等研究局域被动、整体有功的电池及退相干影响\cite{ali}。Simon 等把能量守恒过程中的功增益与取功差变化相联系\cite{simon}，Salih 则明确分离互信息和被动态的非热修正\cite{salih}。零平均资源能流下仍可有信息驱动效应，在自主制冷模型中也有研究\cite{monsel}。不能把“功与能量可以分离”或式\eqref{eq:gap}当作本项目首创。
+
+\paragraph{本轮可明确陈述的贡献。} 从一个非热站和无关联热环境出发，展示两种占据统计逐层匹配的制备。对同一固定区域，推导首次到达步的严格功损、精确值区间及少数环境站的可测下界。数值上认证近热，不把近热等同于系统与其余站独立。查新只针对相关原文，不宣称排除了所有等价论文。
+
+\paragraph{下一步。} 保持 $R=0,\ldots,79$ 不动，研究第82层第二次跨界时，哪些功会返回，哪些伴随了真实的净能流。首次到达的单路径解码在回访时不再自动成立。无筛选的一般半径上限仍作为次线。
+
+\clearpage
+\begingroup\small\linespread{1.08}\selectfont
+\bibliographystyle{unsrt}\bibliography{references}
+\endgroup
+\end{document}

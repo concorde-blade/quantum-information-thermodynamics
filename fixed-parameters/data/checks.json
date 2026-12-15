@@ -1,0 +1,23 @@
+{
+  "max_errors": {
+    "thermal_tag": 1.9984014443252818e-15,
+    "W_initial_C": 1.199040866595169e-14,
+    "energy_change": 8.881784197001252e-16,
+    "same_snapshot": 2.7755575615628914e-17,
+    "decoded_spectrum": 3.3306690738754696e-16,
+    "mean": 1.6653345369377348e-16,
+    "spectral_range": 1.1102230246251565e-16,
+    "moment": 8.326672684688674e-17,
+    "inequalities": 1.199040866595169e-14,
+    "plateau": 2.9698465908722937e-15,
+    "exact_L": 1.199040866595169e-14,
+    "thermal_pair": 1.2212453270876722e-15,
+    "system_change_even": 1.3322730532549887e-15,
+    "physical_measurement": 1.1102230246251565e-16,
+    "product_YX": 5.551115123125783e-17,
+    "thermal_center": 1.249000902703301e-16,
+    "b_positive_current": 4.718447854656915e-16
+  },
+  "pairs": 60,
+  "b_positive_current": 0.042646500000000476
+}
